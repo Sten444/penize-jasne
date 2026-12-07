@@ -1,0 +1,11 @@
+# Sestavený web – vzniká při nasazení, do Gitu nepatří
+dist/
+node_modules/
+.wrangler/
+
+# Tajné klíče pro lokální vývoj – NIKDY do Gitu
+.dev.vars
+.env
+
+.DS_Store
+Thumbs.db

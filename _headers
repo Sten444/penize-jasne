@@ -1,0 +1,15 @@
+# HTTP hlavičky – Cloudflare Workers (static assets) je načte z dist/_headers.
+# Ověření po nasazení: https://securityheaders.com
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Content-Security-Policy záměrně chybí: AdSense načítá skripty z mnoha
+# domén a přísná CSP by reklamu rozbila. U klientského webu bez reklam ji přidej
+# (např. default-src 'self').
+# COOP je „allow-popups“, aby kliknutí na reklamu (nové okno) fungovalo.

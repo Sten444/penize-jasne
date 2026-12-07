@@ -1,0 +1,11 @@
+// Nastavení pro Cloudflare Workers: čistě statický web, žádný serverový kód (main).
+// Web poběží na https://penize-jasne.munsterdan.workers.dev
+{
+  "name": "penize-jasne",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",                // co sestaví `node sestav.js`
+    "not_found_handling": "404-page",     // neexistující adresa → dist/404.html
+    "html_handling": "auto-trailing-slash" // /hypoteka.html → /hypoteka (výchozí)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "penize-jasne",
+  "private": true,
+  "description": "PenízeJasně – finanční kalkulačky (statický web na Cloudflare Workers)",
+  "scripts": {
+    "build": "node sestav.js",
+    "preview": "node sestav.js && npx serve dist",
+    "deploy": "node sestav.js && npx wrangler deploy"
+  }
+}

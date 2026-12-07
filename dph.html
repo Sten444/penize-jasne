@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet DPH 2026 – kalkulačka 21 % a 12 %</title>
+  <meta name="description" content="Rychlý výpočet DPH: připočtěte DPH k ceně, nebo ji odečtěte z ceny s DPH. Sazby 21 % a 12 % platné v roce 2026.">
+  <meta property="og:title" content="Kalkulačka DPH – s DPH i bez DPH">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/dph">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/dph">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">💰 Peníze<span>Jasně</span></a>
+      <nav class="nav" aria-label="Kalkulačky">
+        <a href="cista-mzda.html">Čistá mzda</a>
+        <a href="hypoteka.html">Hypotéka</a>
+        <a href="sporeni.html">Spoření</a>
+        <a href="dph.html">DPH</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <h1>Výpočet DPH</h1>
+    <p class="lead">Přičti nebo odečti DPH jedním kliknutím.</p>
+
+    <section class="card calc">
+      <div class="toggle" role="radiogroup" aria-label="Směr výpočtu">
+        <label><input type="radio" name="smer" value="bez" checked><span>Mám cenu <b>bez</b> DPH</span></label>
+        <label><input type="radio" name="smer" value="s"><span>Mám cenu <b>s</b> DPH</span></label>
+      </div>
+
+      <label class="field">
+        <span id="castkaLabel">Cena bez DPH</span>
+        <div class="input-money">
+          <input id="castka" type="number" inputmode="decimal" min="0" step="1" value="1000">
+          <span>Kč</span>
+        </div>
+      </label>
+
+      <div class="toggle" role="radiogroup" aria-label="Sazba DPH">
+        <label><input type="radio" name="sazba" value="21" checked><span>21 % <small>základní</small></span></label>
+        <label><input type="radio" name="sazba" value="12"><span>12 % <small>snížená</small></span></label>
+        <label><input type="radio" name="sazba" value="0"><span>0 % <small>osvobozeno</small></span></label>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Cena s DPH</p>
+      <p class="result-big" id="vysledek">0 Kč</p>
+
+      <table class="breakdown">
+        <tr><td>Základ (bez DPH)</td><td id="rZaklad"></td></tr>
+        <tr><td>DPH <span id="rSazba"></span></td><td id="rDph"></td></tr>
+        <tr class="total"><td>Cena s DPH</td><td id="rCelkem"></td></tr>
+      </table>
+
+      <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jaké jsou sazby DPH v roce 2026?</h2>
+      <ul>
+        <li><strong>21 %</strong>: základní sazba (většina zboží a služeb, elektřina, oblečení, elektronika).</li>
+        <li><strong>12 %</strong>: snížená sazba (potraviny, nealko v restauraci, léky, knihy, ubytování, MHD, vodné).</li>
+        <li><strong>0 %</strong>: osvobozená plnění (např. poštovní služby, finanční služby, zdravotní péče).</li>
+      </ul>
+
+      <h2>Jak spočítat DPH?</h2>
+      <p><strong>Z ceny bez DPH:</strong> DPH = cena × 0,21. Cena s DPH = cena × 1,21.</p>
+      <p><strong>Z ceny s DPH:</strong> DPH = cena × 21 / 121. Cena bez DPH = cena ÷ 1,21.</p>
+
+      <h3>Kdo musí platit DPH?</h3>
+      <p>Firmy a živnostníci, jejichž obrat za kalendářní rok překročí 2 000 000 Kč,
+         se musí registrovat jako plátci DPH. Dobrovolně se lze registrovat dřív.</p>
+
+      <p class="note">Výpočet je orientační. Zaokrouhluje se na haléře. Konkrétní zařazení zboží do sazby ověřte u Finanční správy.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Spočítej si také</h2>
+      <div class="related-list">
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 PenízeJasně · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/dph.js"></script>
+</body>
+</html>

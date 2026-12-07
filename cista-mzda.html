@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO: tohle vidí Google ve výsledcích hledání. Titulek ≈ 60 znaků, popis ≈ 155 znaků. -->
+  <title>Výpočet čisté mzdy 2026 – kalkulačka zdarma</title>
+  <meta name="description" content="Spočítejte si čistou mzdu pro rok 2026 během pár sekund. Daň, sociální a zdravotní pojištění, slevy na děti i náklady zaměstnavatele.">
+
+  <!-- Sdílení na Facebooku / WhatsAppu -->
+  <meta property="og:title" content="Kolik mi přijde na účet? Kalkulačka čisté mzdy 2026">
+  <meta property="og:description" content="Zadej hrubou mzdu a hned uvidíš čistou. Zdarma, bez registrace.">
+  <meta property="og:type" content="website">
+
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/cista-mzda">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/cista-mzda">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- REKLAMA: až tě Google AdSense schválí, vlož sem jejich skript, např.:
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">💰 Peníze<span>Jasně</span></a>
+      <nav class="nav" aria-label="Kalkulačky">
+        <a href="cista-mzda.html">Čistá mzda</a>
+        <a href="hypoteka.html">Hypotéka</a>
+        <a href="sporeni.html">Spoření</a>
+        <a href="dph.html">DPH</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <h1>Výpočet čisté mzdy 2026</h1>
+    <p class="lead">Zadej hrubou mzdu a hned uvidíš, kolik ti přijde na účet.</p>
+
+    <!-- ===== KALKULAČKA ===== -->
+    <section class="card calc">
+      <label class="field">
+        <span>Hrubá měsíční mzda</span>
+        <div class="input-money">
+          <input id="hruba" type="number" inputmode="numeric" min="0" step="500" value="45000" autofocus>
+          <span>Kč</span>
+        </div>
+      </label>
+
+      <label class="check">
+        <input id="prohlaseni" type="checkbox" checked>
+        <span>Mám podepsané prohlášení poplatníka <small>(u hlavního zaměstnavatele skoro vždy ano)</small></span>
+      </label>
+
+      <label class="field">
+        <span>Počet dětí, na které uplatňuji slevu</span>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Méně dětí">−</button>
+          <output id="deti">0</output>
+          <button type="button" data-step="1" aria-label="Více dětí">+</button>
+        </div>
+      </label>
+    </section>
+
+    <!-- ===== VÝSLEDEK ===== -->
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Čistá mzda</p>
+      <p class="result-big" id="cista">0 Kč</p>
+      <p class="result-sub" id="procento"></p>
+
+      <div class="bar" aria-hidden="true">
+        <div class="bar-net" id="barNet"></div>
+        <div class="bar-tax" id="barTax"></div>
+        <div class="bar-ins" id="barIns"></div>
+      </div>
+      <ul class="legend">
+        <li><i class="dot net"></i>Tobě</li>
+        <li><i class="dot tax"></i>Daň</li>
+        <li><i class="dot ins"></i>Pojištění</li>
+      </ul>
+
+      <table class="breakdown">
+        <tr><td>Hrubá mzda</td><td id="rHruba"></td></tr>
+        <tr><td>Sociální pojištění (7,1 %)</td><td id="rSoc"></td></tr>
+        <tr><td>Zdravotní pojištění (4,5 %)</td><td id="rZdr"></td></tr>
+        <tr><td>Daň před slevami</td><td id="rDanHruba"></td></tr>
+        <tr><td>Slevy na dani</td><td id="rSlevy"></td></tr>
+        <tr id="rowBonus" hidden><td>Daňový bonus na děti</td><td id="rBonus"></td></tr>
+        <tr class="total"><td>Čistá mzda</td><td id="rCista"></td></tr>
+      </table>
+
+      <details class="employer">
+        <summary>Kolik tě stojí zaměstnavatel?</summary>
+        <p>Zaměstnavatel za tebe navíc odvádí <strong id="rFirmaOdvody"></strong>.
+           Celkem ho tedy stojíš <strong id="rFirma"></strong> měsíčně.</p>
+      </details>
+
+      <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <!-- REKLAMA: místo pro reklamní blok. Pod výsledkem = nejlepší místo,
+         uživatel už dostal, co chtěl, a nic mu to nekazí. -->
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <!-- ===== OBSAH PRO GOOGLE (SEO) =====
+         Text pod kalkulačkou není jen pro lidi: díky němu tě Google najde
+         na dotazy jako „jak se počítá čistá mzda“. Čím užitečnější, tím líp. -->
+    <article class="card content">
+      <h2>Jak se počítá čistá mzda v roce 2026?</h2>
+      <ol>
+        <li><strong>Sociální pojištění:</strong> 7,1 % z hrubé mzdy (z toho 0,6 % nemocenské).</li>
+        <li><strong>Zdravotní pojištění:</strong> 4,5 % z hrubé mzdy.</li>
+        <li><strong>Daň z příjmu:</strong> 15 % z hrubé mzdy zaokrouhlené na stovky nahoru.
+            Z části nad 146 901 Kč měsíčně je to 23 %.</li>
+        <li><strong>Slevy:</strong> od daně se odečte sleva na poplatníka 2 570 Kč a případně slevy na děti.</li>
+        <li><strong>Čistá mzda</strong> = hrubá − pojištění − (daň − slevy).</li>
+      </ol>
+
+      <h2>Časté otázky</h2>
+      <h3>Jaká je sleva na dítě v roce 2026?</h3>
+      <p>Měsíčně 1 267 Kč na první dítě, 1 860 Kč na druhé a 2 320 Kč na třetí a každé další.
+         Pokud je sleva vyšší než daň, dostaneš rozdíl jako <em>daňový bonus</em>.</p>
+
+      <h3>Co když nemám podepsané prohlášení?</h3>
+      <p>Pak ti zaměstnavatel neodečte slevu na poplatníka ani slevy na děti a čistá mzda je nižší.
+         Prohlášení se podepisuje jen u jednoho zaměstnavatele.</p>
+
+      <h3>Kolik je průměrná mzda v roce 2026?</h3>
+      <p>Pro výpočty pojištění se v roce 2026 používá průměrná mzda 48 967 Kč.</p>
+
+      <p class="note">Výpočet je orientační a vychází z pravidel platných pro rok 2026.
+         Neplatí pro dohody (DPP/DPČ) ani zvláštní situace.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Spočítej si také</h2>
+      <div class="related-list">
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 PenízeJasně · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/cista-mzda.js"></script>
+</body>
+</html>

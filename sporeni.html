@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulačka spoření a investic – složené úročení</title>
+  <meta name="description" content="Kolik naspoříte, když budete pravidelně odkládat peníze? Spočítejte si složené úročení, vklady i výnos za libovolný počet let.">
+  <meta property="og:title" content="Kolik budu mít za 20 let? Kalkulačka spoření">
+  <meta property="og:description" content="Pravidelné spoření + složené úročení. Výsledek tě možná překvapí.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/sporeni">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/sporeni">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">💰 Peníze<span>Jasně</span></a>
+      <nav class="nav" aria-label="Kalkulačky">
+        <a href="cista-mzda.html">Čistá mzda</a>
+        <a href="hypoteka.html">Hypotéka</a>
+        <a href="sporeni.html">Spoření</a>
+        <a href="dph.html">DPH</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <h1>Kalkulačka spoření</h1>
+    <p class="lead">Kolik budeš mít, když budeš pravidelně odkládat peníze?</p>
+
+    <section class="card calc">
+      <div class="row2">
+        <label class="field">
+          <span>Na začátku vložím</span>
+          <div class="input-money small">
+            <input id="start" type="number" inputmode="numeric" min="0" step="1000" value="10000">
+            <span>Kč</span>
+          </div>
+        </label>
+        <label class="field">
+          <span>Každý měsíc přidám</span>
+          <div class="input-money small">
+            <input id="mesicne" type="number" inputmode="numeric" min="0" step="500" value="2000">
+            <span>Kč</span>
+          </div>
+        </label>
+      </div>
+      <div class="row2">
+        <label class="field">
+          <span>Roční zhodnocení</span>
+          <div class="input-money small">
+            <input id="urok" type="number" inputmode="decimal" min="0" step="0.5" value="5">
+            <span>%</span>
+          </div>
+        </label>
+        <label class="field">
+          <span>Jak dlouho</span>
+          <div class="input-money small">
+            <input id="roky" type="number" inputmode="numeric" min="1" max="60" step="1" value="20">
+            <span>let</span>
+          </div>
+        </label>
+      </div>
+      <p class="hint">Pro představu: spořicí účty ~2–4 %, akciové fondy dlouhodobě v průměru ~6–8 % (bez záruky).</p>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Na konci budeš mít</p>
+      <p class="result-big" id="konec">0 Kč</p>
+      <p class="result-sub" id="pomer"></p>
+
+      <div class="bar" aria-hidden="true">
+        <div class="bar-ins" id="barVklady"></div>
+        <div class="bar-net" id="barVynos"></div>
+      </div>
+      <ul class="legend">
+        <li><i class="dot ins"></i>Tvoje vklady</li>
+        <li><i class="dot net"></i>Výnos (úroky z úroků)</li>
+      </ul>
+
+      <table class="breakdown">
+        <tr><td>Celkem vloženo</td><td id="rVklady"></td></tr>
+        <tr><td>Výnos</td><td id="rVynos"></td></tr>
+        <tr class="total"><td>Konečná částka</td><td id="rKonec"></td></tr>
+      </table>
+
+      <details class="employer">
+        <summary>Jak peníze rostou rok po roce</summary>
+        <table class="breakdown small-table">
+          <thead><tr><td>Rok</td><td>Vloženo</td><td>Hodnota</td></tr></thead>
+          <tbody id="tabulkaLet"></tbody>
+        </table>
+      </details>
+
+      <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Co je složené úročení?</h2>
+      <p>Úroky, které ti peníze vydělají, se přičtou k vkladu a příště se úročí i ony.
+         Proto peníze rostou čím dál rychleji a <strong>největší roli hraje čas</strong>.
+         Kdo začne spořit o 10 let dřív, má často na konci víc, i když vložil méně.</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Kolik bych měl spořit?</h3>
+      <p>Častá rada je odkládat aspoň 10 % příjmu a mít rezervu na 3–6 měsíců výdajů.</p>
+      <h3>Proč počítat s inflací?</h3>
+      <p>Inflace snižuje hodnotu peněz. Pokud spoření vynáší méně, než je inflace,
+         peníze ti reálně ubývají, i když jich na účtu přibývá.</p>
+
+      <p class="note">Výpočet je orientační: měsíční připisování výnosu, bez daní, poplatků a inflace.
+         Nejde o investiční doporučení. Minulé výnosy nezaručují budoucí.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Spočítej si také</h2>
+      <div class="related-list">
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="dph.html">🧾 DPH</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 PenízeJasně · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/sporeni.js"></script>
+</body>
+</html>

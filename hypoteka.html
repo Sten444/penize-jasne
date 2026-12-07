@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hypoteční kalkulačka 2026 – výpočet splátky hypotéky</title>
+  <meta name="description" content="Spočítejte si měsíční splátku hypotéky, kolik celkem zaplatíte bance a kolik z toho jsou úroky. Zdarma a bez registrace.">
+  <meta property="og:title" content="Kolik budu splácet? Hypoteční kalkulačka">
+  <meta property="og:description" content="Zadej výši úvěru, úrok a dobu splácení. Hned uvidíš splátku i úroky.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/hypoteka">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/hypoteka">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">💰 Peníze<span>Jasně</span></a>
+      <nav class="nav" aria-label="Kalkulačky">
+        <a href="cista-mzda.html">Čistá mzda</a>
+        <a href="hypoteka.html">Hypotéka</a>
+        <a href="sporeni.html">Spoření</a>
+        <a href="dph.html">DPH</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <h1>Hypoteční kalkulačka</h1>
+    <p class="lead">Kolik budeš měsíčně splácet a kolik bance zaplatíš navíc?</p>
+
+    <section class="card calc">
+      <label class="field">
+        <span>Výše úvěru</span>
+        <div class="input-money">
+          <input id="castka" type="number" inputmode="numeric" min="0" step="100000" value="4000000">
+          <span>Kč</span>
+        </div>
+      </label>
+
+      <div class="row2">
+        <label class="field">
+          <span>Úroková sazba</span>
+          <div class="input-money small">
+            <input id="urok" type="number" inputmode="decimal" min="0" step="0.1" value="4.5">
+            <span>% ročně</span>
+          </div>
+        </label>
+        <label class="field">
+          <span>Doba splácení</span>
+          <div class="input-money small">
+            <input id="roky" type="number" inputmode="numeric" min="1" max="40" step="1" value="30">
+            <span>let</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Měsíční splátka</p>
+      <p class="result-big" id="splatka">0 Kč</p>
+      <p class="result-sub" id="pomer"></p>
+
+      <div class="bar" aria-hidden="true">
+        <div class="bar-net" id="barJistina"></div>
+        <div class="bar-tax" id="barUroky"></div>
+      </div>
+      <ul class="legend">
+        <li><i class="dot net"></i>Půjčené peníze</li>
+        <li><i class="dot tax"></i>Úroky bance</li>
+      </ul>
+
+      <table class="breakdown">
+        <tr><td>Půjčená částka</td><td id="rJistina"></td></tr>
+        <tr><td>Zaplacené úroky</td><td id="rUroky"></td></tr>
+        <tr class="total"><td>Celkem zaplatíš</td><td id="rCelkem"></td></tr>
+      </table>
+
+      <details class="employer">
+        <summary>Jak klesá dluh rok po roce</summary>
+        <table class="breakdown small-table">
+          <thead><tr><td>Rok</td><td>Zaplaceno úroků</td><td>Zbývá splatit</td></tr></thead>
+          <tbody id="tabulkaLet"></tbody>
+        </table>
+      </details>
+
+      <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak se počítá splátka hypotéky?</h2>
+      <p>Hypotéka se v Česku splácí <strong>anuitně</strong>: každý měsíc platíš stejnou částku.
+         Na začátku jde většina splátky na úroky, ke konci skoro celá na samotný dluh (jistinu).</p>
+      <p>Splátka = úvěr × <em>r</em> / (1 − (1 + <em>r</em>)<sup>−n</sup>), kde <em>r</em> je měsíční úrok
+         (roční sazba ÷ 12) a <em>n</em> počet splátek (roky × 12).</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Vyplatí se kratší doba splácení?</h3>
+      <p>Splátka je vyšší, ale na úrocích zaplatíš výrazně méně. Zkus si v kalkulačce porovnat 20 a 30 let.</p>
+      <h3>Co je fixace?</h3>
+      <p>Doba, po kterou ti banka garantuje úrokovou sazbu (obvykle 3–10 let). Po jejím konci se sazba mění podle trhu,
+         takže skutečné úroky za celou dobu se mohou lišit od výpočtu.</p>
+      <h3>Kolik si můžu půjčit?</h3>
+      <p>Banky obvykle půjčí až 80 % ceny nemovitosti (lidem do 36 let až 90 %) a hlídají,
+         aby splátky nepřesáhly zhruba 40–45 % čistého příjmu.</p>
+
+      <p class="note">Výpočet je orientační. Nezahrnuje poplatky, pojištění ani změnu sazby po konci fixace.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Spočítej si také</h2>
+      <div class="related-list">
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 PenízeJasně · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/hypoteka.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet hustoty, hmotnosti a objemu – ρ = m / V s postupem</title>
+  <meta name="description" content="Výpočet hustoty, hmotnosti i objemu s postupem: ρ = m / V. Převod g/cm³ na kg/m³, tabulka hustot látek a příklady z fyziky.">
+  <meta property="og:title" content="Hustota: kalkulačka s postupem a tabulkou látek">
+  <meta property="og:description" content="ρ = m / V. Spočítej hustotu, hmotnost nebo objem a porovnej s tabulkou.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/hustota">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/hustota">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-hustota.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:78%;--y:6%;--s:2.8rem;--d:5s">ρ</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">kg/m³</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:2rem;--d:6s">m/V</span>
+      <p class="stitek">⚡ Fyzika · 6.–7. třída</p>
+      <h1>Výpočet hustoty</h1>
+      <p>Hustota, hmotnost nebo objem. Zjisti, z čeho je tvoje kostka. 🧊</p>
+    </section>
+
+    <section class="card calc">
+      <div id="kalk"></div>
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"hledam":"A","X":[540,"g"],"B":[200,"cm³"],"vysledek":"kg/m³"}'>🧱 540 g, 200 cm³</button>
+        <button type="button" data-hodnoty='{"hledam":"X","A":[1000,"kg/m³"],"B":[2,"l"],"vysledek":"kg"}'>💧 2 l vody</button>
+        <button type="button" data-hodnoty='{"hledam":"B","X":[1,"kg"],"A":[19300,"kg/m³"],"vysledek":"cm³"}'>🪙 zlato 1 kg, objem?</button>
+        <button type="button" data-hodnoty='{"hledam":"A","X":[917,"g"],"B":[1,"l"],"vysledek":"g/cm³"}'>🧊 917 g ledu v 1 l</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Výsledek</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div id="trojuhelnik"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak vypočítat hustotu?</h2>
+      <p>Hustota říká, jakou hmotnost má jeden „kousek“ látky (třeba 1 m³ nebo 1 cm³). Vyděl hmotnost objemem.</p>
+      <span class="vzorec">ρ = m : V</span>
+      <p><strong>ρ</strong> (ró) je hustota v kg/m³ nebo g/cm³, <strong>m</strong> hmotnost v kg nebo g,
+         <strong>V</strong> objem v m³ nebo cm³.</p>
+
+      <h2>Jak vypočítat hmotnost a objem?</h2>
+      <span class="vzorec">m = ρ · V &nbsp;&nbsp; V = m : ρ</span>
+      <div class="tip">💡 <strong>Kouzelný trojúhelník:</strong> nahoru napiš m, dolů ρ a V. Zakryj prstem,
+         co hledáš, a zbytek ti řekne vzorec. Vedle sebe = násob, nad sebou = děl.</div>
+
+      <h2>Hustota některých látek</h2>
+      <table class="breakdown">
+        <thead><tr><td><b>Látka</b></td><td><b>Hustota (přibližně)</b></td></tr></thead>
+        <tbody>
+          <tr><td>Vzduch</td><td>1,2 kg/m³</td></tr>
+          <tr><td>Smrkové dřevo</td><td>asi 450 kg/m³</td></tr>
+          <tr><td>Led</td><td>920 kg/m³</td></tr>
+          <tr><td>Voda</td><td>1000 kg/m³</td></tr>
+          <tr><td>Hliník</td><td>2700 kg/m³</td></tr>
+          <tr><td>Železo</td><td>7900 kg/m³</td></tr>
+          <tr><td>Rtuť</td><td>13 500 kg/m³</td></tr>
+          <tr><td>Zlato</td><td>19 300 kg/m³</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Hodnoty jsou zaokrouhlené a platí přibližně při pokojové teplotě. Přesná čísla najdeš v tabulkách, které používáte ve škole.</p>
+
+      <h2>Jak převést g/cm³ na kg/m³?</h2>
+      <p><strong>1 g/cm³ = 1000 kg/m³.</strong> Z g/cm³ na kg/m³ vynásob tisícem. Voda má 1 g/cm³ = 1000 kg/m³.</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Proč led plave na vodě?</h3>
+      <p>Má menší hustotu než voda (asi 920 proti 1000 kg/m³). Co má menší hustotu než kapalina, plave na ní.</p>
+      <h3>Jak zjistit hustotu kamene?</h3>
+      <p>Zvaž ho (m) a ponoř do odměrného válce s vodou. O kolik stoupne hladina, tolik má objem (V). Pak ρ = m : V.</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto berte výpočet jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/hustota.js"></script>
+  <script src="js/fyzika.js"></script>
+</body>
+</html>

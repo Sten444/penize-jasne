@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet procent – kalkulačka s postupem přes 1 %</title>
+  <meta name="description" content="Jak vypočítat procenta: kolik je 15 % z čísla, kolik procent je část z celku, základ i zvýšení nebo slevu o procenta. Kalkulačka s postupem přes 1 %.">
+  <meta property="og:title" content="Procenta snadno: kalkulačka, která ukáže postup">
+  <meta property="og:description" content="Kolik je 20 % z 350? Kolik procent je 45 z 60? Spočítej to a pochop to přes 1 %.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/procenta">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/procenta">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-procenta.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:80%;--y:4%;--s:3.4rem;--d:5s">%</span>
+      <span class="sym" style="--x:90%;--y:58%;--d:7s">½</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:1.8rem;--d:6s">×</span>
+      <p class="stitek">🎓 Matika · 7. třída</p>
+      <h1>Výpočet procent</h1>
+      <p>Kolik je, kolik procent, z čeho, sleva i zdražení. Vždycky přes 1 %. 💯</p>
+    </section>
+
+    <section class="card calc">
+      <p class="field-title">Co chceš spočítat?</p>
+      <div class="toggle" role="radiogroup" aria-label="Typ výpočtu">
+        <label><input type="radio" name="typ" value="cast" checked><span>Kolik je <small>p % z čísla</small></span></label>
+        <label><input type="radio" name="typ" value="procent"><span>Kolik % <small>je část z celku</small></span></label>
+        <label><input type="radio" name="typ" value="zaklad"><span>Z čeho <small>celek ze části</small></span></label>
+        <label><input type="radio" name="typ" value="zmena"><span>Sleva / zdražení <small>o p %</small></span></label>
+      </div>
+
+      <div class="row2">
+        <label class="field">
+          <span id="label1">Procenta</span>
+          <div class="input-money"><input id="x" type="number" inputmode="decimal" step="any" value="20"><span id="jedn1">%</span></div>
+        </label>
+        <label class="field">
+          <span id="label2">Z čísla (základ)</span>
+          <div class="input-money"><input id="y" type="number" inputmode="decimal" step="any" value="350"><span id="jedn2"></span></div>
+        </label>
+      </div>
+
+      <div class="toggle" id="smerBox" role="radiogroup" aria-label="Směr změny" hidden>
+        <label><input type="radio" name="smer" value="dolu" checked><span>📉 Snížit <small>sleva</small></span></label>
+        <label><input type="radio" name="smer" value="nahoru"><span>📈 Zvýšit <small>zdražení</small></span></label>
+      </div>
+
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"typ":"cast","x":15,"y":240}'>15 % z 240</button>
+        <button type="button" data-hodnoty='{"typ":"procent","x":18,"y":24}'>18 bodů z 24</button>
+        <button type="button" data-hodnoty='{"typ":"zaklad","x":42,"y":30}'>42 Kč je 30 %</button>
+        <button type="button" data-hodnoty='{"typ":"zmena","x":25,"y":1200,"smer":"dolu"}'>sleva 25 % z 1200</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Výsledek</p>
+      <p class="result-big" id="vysledek">–</p>
+      <p class="result-sub" id="veta"></p>
+
+      <div class="sto" id="sto" aria-hidden="true"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup přes 1 %</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Co jsou procenta?</h2>
+      <p>Procento znamená <strong>setina</strong>. Celek (základ) je vždycky 100 %. Když máš 100 bonbonů,
+         1 % je 1 bonbon. Když jich máš 300, 1 % jsou 3 bonbony.</p>
+
+      <h2>Jak vypočítat procenta z čísla?</h2>
+      <p>Nejjistější cesta vede <strong>přes 1 %</strong>: základ vyděl stem a pak vynásob počtem procent.</p>
+      <span class="vzorec">15 % z 240 → 1 % = 2,4 → 15 % = 2,4 · 15 = 36</span>
+
+      <h2>Jak vypočítat, kolik je to procent?</h2>
+      <p>Část vyděl základem a vynásob stem. Napsal jsi test na 18 bodů z 24?</p>
+      <span class="vzorec">18 : 24 · 100 = 75 %</span>
+
+      <h2>Jak vypočítat základ (celek)?</h2>
+      <p>Znáš část a kolik je to procent? Vyděl část procenty (tím máš 1 %) a vynásob stem.</p>
+      <span class="vzorec">42 Kč je 30 % → 1 % = 1,4 Kč → 100 % = 140 Kč</span>
+
+      <h2>Jak spočítat slevu nebo zdražení?</h2>
+      <p>Sleva 25 % znamená, že platíš <strong>75 %</strong> původní ceny. Zdražení o 10 % znamená, že platíš <strong>110 %</strong>.</p>
+      <span class="vzorec">1200 Kč − 25 % = 1200 · 0,75 = 900 Kč</span>
+
+      <div class="tip">💡 <strong>Fígly do hlavy:</strong> 10 % = posuň desetinnou čárku o jedno místo doleva (10 % z 350 = 35).
+         50 % = polovina, 25 % = čtvrtina, 20 % = pětina.</div>
+
+      <h2>Časté otázky</h2>
+      <h3>Zdražení o 10 % a pak sleva 10 %. Jsem zpátky?</h3>
+      <p>Ne! 100 Kč + 10 % = 110 Kč. Pak −10 % z 110 Kč = 99 Kč. Druhá procenta se počítají z jiného základu.</p>
+      <h3>Co je promile?</h3>
+      <p>Promile (‰) je tisícina, tedy desetina procenta. 1 ‰ = 0,1 %.</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto je berte jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/procenta.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulačka na zlomky s postupem – sčítání, krácení, základní tvar</title>
+  <meta name="description" content="Kalkulačka na zlomky s postupem: sčítání, odčítání, násobení i dělení zlomků. Převede zlomek na základní tvar, smíšené i desetinné číslo.">
+  <meta property="og:title" content="Kalkulačka na zlomky, která ukáže celý postup">
+  <meta property="og:description" content="Sčítej, odčítej, násob a děl zlomky. Krok za krokem, s obrázkem čokolády.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/zlomky">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/zlomky">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-zlomky.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:80%;--y:6%;--s:3rem;--d:5s">½</span>
+      <span class="sym" style="--x:90%;--y:55%;--d:7s">¾</span>
+      <span class="sym" style="--x:66%;--y:60%;--s:1.8rem;--d:6s">÷</span>
+      <p class="stitek">🎓 Matika · 6.–7. třída</p>
+      <h1>Kalkulačka na zlomky</h1>
+      <p>Sčítání, odčítání, násobení i dělení. A celý postup, krok za krokem. 🍫</p>
+    </section>
+
+    <section class="card calc">
+      <div class="zlomky-vstup">
+        <div class="zl">
+          <input id="a" type="number" inputmode="numeric" step="1" value="1" aria-label="Čitatel prvního zlomku">
+          <hr>
+          <input id="b" type="number" inputmode="numeric" step="1" value="2" aria-label="Jmenovatel prvního zlomku">
+        </div>
+        <select id="op" aria-label="Početní operace">
+          <option value="+">+</option>
+          <option value="-">−</option>
+          <option value="*">·</option>
+          <option value="/">:</option>
+          <option value="k">jen upravit</option>
+        </select>
+        <div class="zl" id="druhy">
+          <input id="c" type="number" inputmode="numeric" step="1" value="1" aria-label="Čitatel druhého zlomku">
+          <hr>
+          <input id="d" type="number" inputmode="numeric" step="1" value="3" aria-label="Jmenovatel druhého zlomku">
+        </div>
+      </div>
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"a":1,"b":2,"op":"+","c":1,"d":3}'>½ + ⅓</button>
+        <button type="button" data-hodnoty='{"a":3,"b":4,"op":"-","c":1,"d":6}'>¾ − ⅙</button>
+        <button type="button" data-hodnoty='{"a":2,"b":3,"op":"*","c":9,"d":4}'>⅔ · 9/4</button>
+        <button type="button" data-hodnoty='{"a":5,"b":6,"op":"/","c":10,"d":9}'>5/6 : 10/9</button>
+        <button type="button" data-hodnoty='{"a":18,"b":24,"op":"k","c":1,"d":1}'>zkrátit 18/24</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Výsledek v základním tvaru</p>
+      <p class="result-big" id="vysledek">–</p>
+      <p class="result-sub" id="jinak"></p>
+
+      <div class="cokolada" id="cokolada" aria-hidden="true"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Co je zlomek?</h2>
+      <p>Zlomek říká, <strong>kolik dílků z celku</strong> máš. Číslo nahoře je <strong>čitatel</strong> (kolik dílků máš),
+         číslo dole <strong>jmenovatel</strong> (na kolik dílků je celek rozdělený). Tři čtvrtiny čokolády = ¾.</p>
+
+      <h2>Jak sčítat a odčítat zlomky?</h2>
+      <p>Sčítat jde jen zlomky se <strong>stejným jmenovatelem</strong>. Když ho nemají, převeď je na společný jmenovatel
+         (nejmenší společný násobek jmenovatelů). Pak sečti čitatele, jmenovatel zůstává.</p>
+      <span class="vzorec">½ + ⅓ = 3/6 + 2/6 = 5/6</span>
+
+      <h2>Jak násobit zlomky?</h2>
+      <p>Nejjednodušší operace: <strong>čitatel krát čitatel, jmenovatel krát jmenovatel</strong>. Než začneš násobit,
+         můžeš křížem krátit, budou ti vycházet menší čísla.</p>
+      <span class="vzorec">2/3 · 9/4 = 18/12 = 3/2</span>
+
+      <h2>Jak dělit zlomky?</h2>
+      <p>Dělit zlomkem znamená <strong>násobit jeho převrácenou hodnotou</strong> (otočíš ho vzhůru nohama).</p>
+      <span class="vzorec">5/6 : 10/9 = 5/6 · 9/10 = 45/60 = 3/4</span>
+
+      <div class="tip">💡 <strong>Fígl na dělení:</strong> „První opiš, druhý otoč a vynásob.“</div>
+
+      <h2>Jak zkrátit zlomek na základní tvar?</h2>
+      <p>Vyděl čitatele i jmenovatele jejich <strong>největším společným dělitelem</strong>. Zlomek 18/24: oba jdou
+         vydělit šesti, takže 18/24 = 3/4. Zlomek v základním tvaru už zkrátit nejde.</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Jak převést zlomek na desetinné číslo?</h3>
+      <p>Vyděl čitatele jmenovatelem. ¾ = 3 : 4 = 0,75. Kalkulačka ti desetinné číslo ukáže pod výsledkem.</p>
+      <h3>Co je smíšené číslo?</h3>
+      <p>Když je čitatel větší než jmenovatel, dá se zlomek zapsat jako celé číslo a zlomek: 7/4 = 1 ¾
+         (jedna celá a tři čtvrtiny).</p>
+      <h3>Co když je ve jmenovateli nula?</h3>
+      <p>Nulou dělit nejde, takový zlomek nemá smysl. Kalkulačka tě upozorní.</p>
+
+      <p class="note">Kalkulačka slouží ke kontrole. Desetinná čísla zaokrouhlujeme, proto je berte jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/zlomky.js"></script>
+</body>
+</html>

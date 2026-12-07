@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pythagorova věta – kalkulačka přepony i odvěsny s postupem</title>
+  <meta name="description" content="Pythagorova věta: vzorec, kalkulačka přepony i odvěsny s postupem a obrázkem. Ověří i, jestli je trojúhelník pravoúhlý. Příklady s řešením.">
+  <meta property="og:title" content="Pythagorova věta: kalkulačka, která ukáže postup">
+  <meta property="og:description" content="a² + b² = c². Spočítej přeponu nebo odvěsnu, s obrázkem a čtverci nad stranami.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/pythagorova-veta">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/pythagorova-veta">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-pythagorova-veta.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:76%;--y:6%;--s:2.6rem;--d:5s">a²+b²</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">√</span>
+      <span class="sym" style="--x:66%;--y:62%;--s:2rem;--d:6s">◺</span>
+      <p class="stitek">🎓 Geometrie · 8. třída</p>
+      <h1>Pythagorova věta</h1>
+      <p>a² + b² = c². Spočítej přeponu nebo odvěsnu a uvidíš, proč to funguje. 📐</p>
+    </section>
+
+    <section class="card calc">
+      <p class="field-title">Co hledáš?</p>
+      <div class="toggle" role="radiogroup" aria-label="Co hledáš">
+        <label><input type="radio" name="hledam" value="c" checked><span>Přeponu c <small>znám a, b</small></span></label>
+        <label><input type="radio" name="hledam" value="a"><span>Odvěsnu <small>znám c a jednu odvěsnu</small></span></label>
+        <label><input type="radio" name="hledam" value="over"><span>Je pravoúhlý? <small>znám 3 strany</small></span></label>
+      </div>
+
+      <div class="row2" id="pole">
+        <label class="field" id="poleA"><span id="labelA">Odvěsna a</span><div class="input-money"><input id="a" type="number" inputmode="decimal" min="0" step="any" value="3"></div></label>
+        <label class="field" id="poleB"><span>Odvěsna b</span><div class="input-money"><input id="b" type="number" inputmode="decimal" min="0" step="any" value="4"></div></label>
+        <label class="field" id="poleC"><span>Přepona c</span><div class="input-money"><input id="c" type="number" inputmode="decimal" min="0" step="any" value="5"></div></label>
+      </div>
+
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"hledam":"c","a":3,"b":4}'>3 a 4 → c?</button>
+        <button type="button" data-hodnoty='{"hledam":"c","a":6,"b":8}'>6 a 8 → c?</button>
+        <button type="button" data-hodnoty='{"hledam":"a","a":5,"c":13}'>c = 13, a = 5 → b?</button>
+        <button type="button" data-hodnoty='{"hledam":"over","a":7,"b":24,"c":25}'>7, 24, 25 pravoúhlý?</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Přepona c</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div class="kresba" id="kresba" aria-hidden="true"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak zní Pythagorova věta?</h2>
+      <p>V <strong>pravoúhlém trojúhelníku</strong> platí: obsah čtverce nad přeponou se rovná součtu obsahů čtverců
+         nad oběma odvěsnami.</p>
+      <span class="vzorec">a² + b² = c²</span>
+      <p><strong>Přepona c</strong> je nejdelší strana, leží naproti pravému úhlu. <strong>Odvěsny a, b</strong> jsou
+         dvě kratší strany, které svírají pravý úhel. Na obrázku nahoře vidíš ty čtverce: dva menší mají dohromady
+         stejnou plochu jako ten velký.</p>
+
+      <h2>Jak vypočítat přeponu?</h2>
+      <p>Umocni obě odvěsny, sečti je a z výsledku udělej odmocninu.</p>
+      <span class="vzorec">c = √(a² + b²)</span>
+      <p>Příklad: a = 3, b = 4 → c = √(9 + 16) = √25 = <strong>5</strong>.</p>
+
+      <h2>Jak vypočítat odvěsnu?</h2>
+      <p>Od druhé mocniny přepony odečti druhou mocninu známé odvěsny a odmocni.</p>
+      <span class="vzorec">a = √(c² − b²)</span>
+
+      <div class="tip">💡 <strong>Kontrola:</strong> Přepona musí být vždycky nejdelší. Když ti vyjde kratší než odvěsna,
+         někde je chyba. Nejčastěji sčítáš místo odčítání.</div>
+
+      <h2>Pythagorejské trojice</h2>
+      <p>Čísla, se kterými vychází celé výsledky. Učitelé je milují: <strong>3, 4, 5</strong> · <strong>5, 12, 13</strong> ·
+         <strong>6, 8, 10</strong> · <strong>8, 15, 17</strong> · <strong>7, 24, 25</strong>.</p>
+
+      <h2>Kde se Pythagorova věta používá?</h2>
+      <ul>
+        <li>Úhlopříčka televize nebo mobilu (displej je obdélník).</li>
+        <li>Jak dlouhý žebřík potřebuješ, aby dosáhl do určité výšky.</li>
+        <li>Úhlopříčka obdélníku a čtverce: u čtverce se stranou a je to a · √2.</li>
+        <li>Výška rovnostranného trojúhelníku, strana kužele, stěnová výška jehlanu.</li>
+      </ul>
+
+      <h2>Časté otázky</h2>
+      <h3>Platí Pythagorova věta pro každý trojúhelník?</h3>
+      <p>Ne, jen pro <strong>pravoúhlý</strong>. Naopak ji ale můžeš použít k ověření: když a² + b² = c², trojúhelník
+         pravoúhlý je.</p>
+      <h3>Co je Pythagorova věta v prostoru?</h3>
+      <p>Tělesová úhlopříčka kvádru: u = √(a² + b² + c²). Je to Pythagorova věta použitá dvakrát za sebou.</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto berte výpočet jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/pythagorova-veta.js"></script>
+</body>
+</html>

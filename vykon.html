@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet výkonu – vzorec P = W / t, práce a čas s postupem</title>
+  <meta name="description" content="Výpočet výkonu, práce i času s postupem: P = W / t. Jednotky W, kW, kWh, převod kWh na J a příklady z fyziky pro 8. třídu.">
+  <meta property="og:title" content="Výkon: kalkulačka P = W / t s postupem">
+  <meta property="og:description" content="Spočítej výkon, práci nebo čas. Watty, kilowatthodiny a postup.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/vykon">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/vykon">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-vykon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:78%;--y:6%;--s:2.8rem;--d:5s">P=W/t</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">kW</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:2rem;--d:6s">J</span>
+      <p class="stitek">⚡ Fyzika · 8. třída</p>
+      <h1>Výpočet výkonu</h1>
+      <p>Kdo vynese tašku rychleji, má větší výkon. Spočítej výkon, práci nebo čas. 🔋</p>
+    </section>
+
+    <section class="card calc">
+      <div id="kalk"></div>
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"hledam":"A","X":[6,"kJ"],"B":[1,"min"],"vysledek":"W"}'>🏃 6 kJ za 1 min</button>
+        <button type="button" data-hodnoty='{"hledam":"X","A":[60,"W"],"B":[5,"h"],"vysledek":"kWh"}'>💡 žárovka 60 W na 5 h</button>
+        <button type="button" data-hodnoty='{"hledam":"B","X":[3,"kWh"],"A":[2,"kW"],"vysledek":"h"}'>🚿 bojler 2 kW, 3 kWh</button>
+        <button type="button" data-hodnoty='{"hledam":"A","X":[1500,"J"],"B":[3,"s"],"vysledek":"W"}'>🏋️ 1500 J za 3 s</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Výsledek</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div id="trojuhelnik"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak vypočítat výkon?</h2>
+      <p>Výkon říká, jak rychle se koná práce. Vyděl práci časem.</p>
+      <span class="vzorec">P = W : t</span>
+      <p><strong>P</strong> je výkon ve wattech (W), <strong>W</strong> práce v joulech (J), <strong>t</strong> čas v sekundách (s).
+         1 W = 1 J za 1 s.</p>
+
+      <h2>Jak vypočítat práci a čas?</h2>
+      <span class="vzorec">W = P · t &nbsp;&nbsp; t = W : P</span>
+      <div class="tip">💡 <strong>Kouzelný trojúhelník:</strong> nahoru napiš W, dolů P a t. Zakryj prstem,
+         co hledáš, a zbytek ti řekne vzorec. Vedle sebe = násob, nad sebou = děl.</div>
+
+      <h2>Co je kilowatthodina (kWh)?</h2>
+      <p>Jednotka práce (energie), ve které platíte za elektřinu. 1 kWh je práce spotřebiče s výkonem 1 kW za 1 hodinu.
+         <strong>1 kWh = 1000 W · 3600 s = 3 600 000 J.</strong></p>
+
+      <div class="tip">💡 <strong>Pozor:</strong> písmeno W znamená dvě věci. Kurzívou <em>W</em> je práce (veličina),
+         rovně W je watt (jednotka výkonu). Ve vzorci P = W : t je W práce.</div>
+
+      <h2>Časté otázky</h2>
+      <h3>Kolik spotřebuje spotřebič?</h3>
+      <p>Vynásob jeho výkon časem. Žárovka 60 W svítí 5 hodin: 60 W · 5 h = 300 Wh = 0,3 kWh.</p>
+      <h3>Co je koňská síla?</h3>
+      <p>Stará jednotka výkonu u aut. 1 koňská síla je asi 0,74 kW (přesně 735,5 W v metrické soustavě).</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto berte výpočet jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/vykon.js"></script>
+  <script src="js/fyzika.js"></script>
+</body>
+</html>

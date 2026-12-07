@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulačky zdarma – mzda, hypotéka, DPH, BARF a další</title>
-  <meta name="description" content="Jednoduché online kalkulačky zdarma a bez registrace: čistá mzda 2026, splátka hypotéky, spoření, DPH, krmná dávka BARF pro kočky a další.">
+  <title>Kalkulačky zdarma – škola, mzda, hypotéka, DPH a další</title>
+  <meta name="description" content="Online kalkulačky zdarma: průměr známek, zlomky, procenta, obvod a obsah, fyzika s postupem, čistá mzda 2026, hypotéka, DPH a BARF.">
   <meta property="og:title" content="Kalkulačky zdarma – spočítej si cokoli">
   <meta property="og:description" content="Mzda, hypotéka, spoření, DPH, BARF pro kočky… Spočítáno za pár sekund, bez registrace.">
   <meta property="og:type" content="website">
@@ -21,6 +21,7 @@
       <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
       <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
       <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
         <a href="index.html#penize">💰 Peníze</a>
         <a href="index.html#mazlicci">🐾 Mazlíčci</a>
         <a href="index.html">Všechny</a>
@@ -32,12 +33,89 @@
   <main class="wrap wide">
     <section class="hero">
       <h1>Kalkulačky<br><span>zdarma a bez registrace</span></h1>
-      <p class="lead">Spočítej si mzdu, hypotéku, spoření nebo krmení pro kočku. Za pár sekund, i na mobilu.</p>
-      <input id="hledat" class="search" type="search" placeholder="🔍 Najdi kalkulačku… (např. mzda, kočka)" aria-label="Hledat kalkulačku">
+      <p class="lead">Úkoly z matiky a fyziky s postupem, mzda, hypotéka nebo krmení pro kočku. Za pár sekund, i na mobilu.</p>
+      <input id="hledat" class="search" type="search" placeholder="🔍 Najdi kalkulačku… (např. zlomky, mzda, kočka)" aria-label="Hledat kalkulačku">
     </section>
 
     <!-- NOVÁ KALKULAČKA: zkopíruj jednu <a class="tile"> do správné kategorie.
          data-hledat = slova, podle kterých ji najde vyhledávání. -->
+
+    <section class="category" id="skola">
+      <h2>🎓 Škola</h2>
+      <p>Matika a fyzika s postupem krok za krokem. Ať víš, proč to tak vyšlo.</p>
+      <div class="tiles">
+        <a class="tile" href="prumer-znamek.html" data-hledat="známky vysvědčení bakaláři váha průměr přijímačky">
+          <span class="tile-icon">📚</span>
+          <h3>Průměr známek</h3>
+          <p>I s váhou jako v Bakalářích. Kolik jedniček chybí na lepší známku?</p>
+        </a>
+        <a class="tile" href="zlomky.html" data-hledat="zlomek zlomky krácení základní tvar sčítání dělení matika">
+          <span class="tile-icon">🍫</span>
+          <h3>Zlomky</h3>
+          <p>Sčítání, odčítání, násobení, dělení a krácení. S postupem.</p>
+        </a>
+        <a class="tile" href="procenta.html" data-hledat="procento procenta sleva zdražení základ část matika">
+          <span class="tile-icon">💯</span>
+          <h3>Procenta</h3>
+          <p>Kolik je, kolik procent, z čeho. Postup přes 1 %.</p>
+        </a>
+        <a class="tile" href="trojclenka.html" data-hledat="trojčlenka úměra přímá nepřímá šipky matika">
+          <span class="tile-icon">⬆️</span>
+          <h3>Trojčlenka</h3>
+          <p>Přímá i nepřímá úměra se šipkami.</p>
+        </a>
+        <a class="tile" href="obvod-obsah.html" data-hledat="obvod obsah trojúhelník kruh čtverec obdélník lichoběžník geometrie m2">
+          <span class="tile-icon">📐</span>
+          <h3>Obvod a obsah</h3>
+          <p>Trojúhelník, kruh, obdélník a další. S obrázkem.</p>
+        </a>
+        <a class="tile" href="objem.html" data-hledat="objem povrch válec kvádr krychle koule kužel jehlan litry geometrie">
+          <span class="tile-icon">📦</span>
+          <h3>Objem a povrch</h3>
+          <p>Válec, kvádr, koule, kužel… i v litrech.</p>
+        </a>
+        <a class="tile" href="pythagorova-veta.html" data-hledat="pythagorova věta přepona odvěsna pravoúhlý trojúhelník geometrie">
+          <span class="tile-icon">◺</span>
+          <h3>Pythagorova věta</h3>
+          <p>Přepona i odvěsna, se čtverci nad stranami.</p>
+        </a>
+        <a class="tile" href="prevody-jednotek.html" data-hledat="převody jednotek délka hmotnost objem obsah čas schody km m cm kg l">
+          <span class="tile-icon">🪜</span>
+          <h3>Převody jednotek</h3>
+          <p>Délka, hmotnost, objem, obsah, čas. S převodními schody.</p>
+        </a>
+        <a class="tile" href="rimske-cislice.html" data-hledat="římské číslice převod letopočet tabulka">
+          <span class="tile-icon">🏛️</span>
+          <h3>Římské číslice</h3>
+          <p>Převod oběma směry a rozklad čísla.</p>
+        </a>
+        <a class="tile" href="rychlost.html" data-hledat="rychlost dráha čas fyzika km/h m/s">
+          <span class="tile-icon">🚴</span>
+          <h3>Rychlost, dráha, čas</h3>
+          <p>v = s : t a převod km/h na m/s.</p>
+        </a>
+        <a class="tile" href="hustota.html" data-hledat="hustota hmotnost objem fyzika ró kg/m3 g/cm3">
+          <span class="tile-icon">🧊</span>
+          <h3>Hustota</h3>
+          <p>ρ = m : V a tabulka hustot látek.</p>
+        </a>
+        <a class="tile" href="tlak.html" data-hledat="tlak síla plocha fyzika pascal pa kpa">
+          <span class="tile-icon">👠</span>
+          <h3>Tlak</h3>
+          <p>p = F : S. Proč se boří podpatek a lyže ne?</p>
+        </a>
+        <a class="tile" href="prace.html" data-hledat="práce síla dráha fyzika joule j">
+          <span class="tile-icon">💪</span>
+          <h3>Práce</h3>
+          <p>W = F · s v joulech.</p>
+        </a>
+        <a class="tile" href="vykon.html" data-hledat="výkon práce čas fyzika watt kwh">
+          <span class="tile-icon">🔋</span>
+          <h3>Výkon</h3>
+          <p>P = W : t, watty i kilowatthodiny.</p>
+        </a>
+      </div>
+    </section>
 
     <section class="category" id="penize">
       <h2>💰 Peníze a práce</h2>
@@ -88,7 +166,7 @@
         <div class="tile soon">
           <span class="tile-icon">🛠️</span>
           <h3>Brzy přibude</h3>
-          <p>Mzda na DPP, rodičovská, inflace, BARF pro psy, spotřeba auta, BMI…</p>
+          <p>Mzda na DPP, rodičovská, inflace, spotřeba auta, BMI…</p>
         </div>
       </div>
     </section>

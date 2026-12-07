@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Výpočet práce – vzorec W = F · s, síla a dráha s postupem</title>
+  <meta name="description" content="Výpočet mechanické práce, síly i dráhy s postupem: W = F · s. Jednotky J, kJ, MJ, kouzelný trojúhelník a příklady z fyziky pro 8. třídu.">
+  <meta property="og:title" content="Mechanická práce: kalkulačka W = F · s">
+  <meta property="og:description" content="Spočítej práci, sílu nebo dráhu. Jouly, postup a příklady.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/prace">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/prace">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-prace.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:78%;--y:6%;--s:2.8rem;--d:5s">W=F·s</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">J</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:2rem;--d:6s">N</span>
+      <p class="stitek">⚡ Fyzika · 8. třída</p>
+      <h1>Výpočet práce</h1>
+      <p>Kolik práce dá vynést tašku do patra? Spočítej práci, sílu nebo dráhu. 💪</p>
+    </section>
+
+    <section class="card calc">
+      <div id="kalk"></div>
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"hledam":"X","A":[50,"N"],"B":[3,"m"],"vysledek":"J"}'>🎒 50 N do 3 m</button>
+        <button type="button" data-hodnoty='{"hledam":"X","A":[500,"N"],"B":[12,"m"],"vysledek":"kJ"}'>📦 500 N po 12 m</button>
+        <button type="button" data-hodnoty='{"hledam":"B","X":[3,"kJ"],"A":[600,"N"],"vysledek":"m"}'>🏗️ 3 kJ při 600 N, dráha?</button>
+        <button type="button" data-hodnoty='{"hledam":"A","X":[1200,"J"],"B":[40,"m"],"vysledek":"N"}'>🛷 1200 J na 40 m, síla?</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Výsledek</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div id="trojuhelnik"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak vypočítat práci?</h2>
+      <p>Mechanickou práci konáš, když působíš silou a těleso se ve směru síly posune. Vynásob sílu dráhou.</p>
+      <span class="vzorec">W = F · s</span>
+      <p><strong>W</strong> je práce v joulech (J), <strong>F</strong> síla v newtonech (N), <strong>s</strong> dráha v metrech (m).
+         1 J je práce, kterou vykonáš, když silou 1 N posuneš těleso o 1 m.</p>
+
+      <h2>Jak vypočítat sílu a dráhu?</h2>
+      <span class="vzorec">F = W : s &nbsp;&nbsp; s = W : F</span>
+      <div class="tip">💡 <strong>Kouzelný trojúhelník:</strong> nahoru napiš W, dolů F a s. Zakryj prstem,
+         co hledáš, a zbytek ti řekne vzorec. Vedle sebe = násob, nad sebou = děl.</div>
+
+      <h2>Kdy se práce nekoná?</h2>
+      <p>Když držíš těžkou tašku na místě, unavíš se, ale <strong>fyzikální práci nekonáš</strong>: taška se nepohnula
+         (s = 0). Práci nekonáš ani tehdy, když tašku neseš vodorovně, protože síla míří nahoru a pohyb do strany.</p>
+
+      <div class="tip">💡 <strong>Zvedání:</strong> Síla potřebná ke zvednutí je tíha F = m · g (g ≈ 10 N/kg).
+         Vynést 5 kg tašku do 3 m: F = 50 N, W = 50 · 3 = 150 J.</div>
+
+      <h2>Časté otázky</h2>
+      <h3>Jaký je rozdíl mezi prací a výkonem?</h3>
+      <p>Práce říká, kolik toho uděláš. Výkon, jak rychle. Na výkon máme <a href="vykon.html">samostatnou kalkulačku</a>.</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto berte výpočet jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/prace.js"></script>
+  <script src="js/fyzika.js"></script>
+</body>
+</html>

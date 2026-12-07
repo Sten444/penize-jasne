@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obvod a obsah – trojúhelník, kruh, obdélník, čtverec, lichoběžník</title>
+  <meta name="description" content="Jak vypočítat obsah a obvod trojúhelníku, kruhu, čtverce, obdélníku, lichoběžníku i kosočtverce. Kalkulačka se vzorci, obrázkem a postupem.">
+  <meta property="og:title" content="Obvod a obsah: kalkulačka s obrázkem a postupem">
+  <meta property="og:description" content="Trojúhelník, kruh, čtverec, obdélník, lichoběžník. Zadej rozměry a uvidíš vzorec i celý výpočet.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/obvod-obsah">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/obvod-obsah">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-obvod-obsah.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:80%;--y:4%;--s:3.2rem;--d:5s">π</span>
+      <span class="sym" style="--x:90%;--y:55%;--d:7s">△</span>
+      <span class="sym" style="--x:65%;--y:62%;--s:2rem;--d:6s">□</span>
+      <p class="stitek">🎓 Geometrie · 6.–8. třída</p>
+      <h1>Obvod a obsah</h1>
+      <p>Vyber tvar, zadej rozměry. Nakreslíme ho a spočítáme i s postupem. 📐</p>
+    </section>
+
+    <section class="card calc">
+      <p class="field-title">Vyber tvar</p>
+      <div class="tvary" role="radiogroup" aria-label="Tvar">
+        <label><input type="radio" name="tvar" value="ctverec"><span><svg viewBox="0 0 40 32"><rect x="8" y="2" width="26" height="26" rx="2"/></svg>Čtverec</span></label>
+        <label><input type="radio" name="tvar" value="obdelnik"><span><svg viewBox="0 0 40 32"><rect x="2" y="6" width="36" height="20" rx="2"/></svg>Obdélník</span></label>
+        <label><input type="radio" name="tvar" value="trojuhelnik" checked><span><svg viewBox="0 0 40 32"><path d="M3 29 L37 29 L14 3 Z"/></svg>Trojúhelník</span></label>
+        <label><input type="radio" name="tvar" value="trojuhelnik-v"><span><svg viewBox="0 0 40 32"><path d="M3 29 L37 29 L14 3 Z"/><path d="M14 3 L14 29" style="fill:none;stroke-dasharray:3 3"/></svg>Trojúhelník z výšky</span></label>
+        <label><input type="radio" name="tvar" value="kruh"><span><svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="14"/></svg>Kruh</span></label>
+        <label><input type="radio" name="tvar" value="lichobeznik"><span><svg viewBox="0 0 40 32"><path d="M2 29 L38 29 L28 4 L11 4 Z"/></svg>Lichoběžník</span></label>
+        <label><input type="radio" name="tvar" value="kosoctverec"><span><svg viewBox="0 0 40 32"><path d="M2 29 L26 29 L38 4 L14 4 Z"/></svg>Kosočtverec</span></label>
+      </div>
+
+      <div id="pole" class="row2"></div>
+
+      <label class="field">
+        <span>Jednotky</span>
+        <select id="jednotka" class="select">
+          <option value="mm">mm</option>
+          <option value="cm" selected>cm</option>
+          <option value="dm">dm</option>
+          <option value="m">m</option>
+          <option value="km">km</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <div class="row2">
+        <div><p class="result-label">Obvod</p><p class="result-big" id="obvod">–</p></div>
+        <div><p class="result-label">Obsah</p><p class="result-big" id="obsah">–</p></div>
+      </div>
+      <div class="kresba" id="kresba" aria-hidden="true"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jaký je rozdíl mezi obvodem a obsahem?</h2>
+      <p><strong>Obvod</strong> je délka čáry kolem tvaru, jako kdybys ho obešel. Měří se v cm, m…
+         <strong>Obsah</strong> je plocha uvnitř, kolik čtverečků se do tvaru vejde. Měří se v cm², m²…</p>
+
+      <h2>Vzorce pro obvod a obsah</h2>
+      <table class="breakdown">
+        <thead><tr><td><b>Tvar</b></td><td><b>Obvod o</b></td><td><b>Obsah S</b></td></tr></thead>
+        <tbody>
+          <tr><td>Čtverec</td><td>4 · a</td><td>a · a</td></tr>
+          <tr><td>Obdélník</td><td>2 · (a + b)</td><td>a · b</td></tr>
+          <tr><td>Trojúhelník</td><td>a + b + c</td><td>a · v<sub>a</sub> : 2</td></tr>
+          <tr><td>Kruh</td><td>2 · π · r</td><td>π · r²</td></tr>
+          <tr><td>Lichoběžník</td><td>a + b + c + d</td><td>(a + c) · v : 2</td></tr>
+          <tr><td>Kosočtverec</td><td>4 · a</td><td>a · v</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Jak vypočítat obsah trojúhelníku?</h2>
+      <p>Vynásob stranu a výšku, která na ni dopadá, a vyděl dvěma. Proč dvěma? Trojúhelník je přesně
+         <strong>polovina obdélníku</strong> se stejnou stranou a výškou.</p>
+      <span class="vzorec">S = a · v<sub>a</sub> : 2</span>
+      <p>Znáš jen tři strany? Pak pomůže <strong>Heronův vzorec</strong>: nejdřív spočítáš polovinu obvodu
+         s = (a + b + c) : 2 a pak S = √(s · (s − a) · (s − b) · (s − c)). Kalkulačka ho použije sama.</p>
+
+      <h2>Jak vypočítat obvod a obsah kruhu?</h2>
+      <p>Potřebuješ poloměr r (vzdálenost od středu k okraji). Průměr d je dvakrát větší než r.
+         Číslo π (pí) je asi 3,14.</p>
+      <span class="vzorec">o = 2 · π · r &nbsp;&nbsp; S = π · r²</span>
+
+      <div class="tip">💡 <strong>Pozor na jednotky!</strong> Obsah má vždycky jednotky „na druhou“: cm², m².
+         A 1 m² není 100 cm², ale <strong>10 000 cm²</strong> (100 · 100). Na převody máme
+         <a href="prevody-jednotek.html">převodník jednotek</a>.</div>
+
+      <h2>Časté otázky</h2>
+      <h3>Proč mi nejde trojúhelník se stranami 2, 3 a 10?</h3>
+      <p>Takový trojúhelník neexistuje. Součet dvou kratších stran musí být větší než nejdelší strana
+         (trojúhelníková nerovnost). 2 + 3 je míň než 10, strany by se nespojily.</p>
+      <h3>Jak spočítat metry čtvereční místnosti?</h3>
+      <p>Místnost je většinou obdélník: vynásob délku a šířku. 4 m × 3,5 m = 14 m².</p>
+
+      <p class="note">Výsledky zaokrouhlujeme a π počítáme přesně, ve škole se často bere 3,14. Proto berte výpočet jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/obvod-obsah.js"></script>
+</body>
+</html>

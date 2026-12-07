@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Římské číslice – převod a tabulka od 1 do 3999</title>
+  <meta name="description" content="Převod římských číslic na arabská čísla a zpět s postupem. Tabulka římských číslic, pravidla zápisu a letopočty. Funguje od 1 do 3999.">
+  <meta property="og:title" content="Římské číslice: převodník s vysvětlením">
+  <meta property="og:description" content="Napiš 2026 nebo MMXXVI a uvidíš, jak se číslo skládá. Tabulka a pravidla zápisu.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/rimske-cislice">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/rimske-cislice">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-rimske-cislice.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:76%;--y:6%;--s:3rem;--d:5s">XIV</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">M</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:2rem;--d:6s">IX</span>
+      <p class="stitek">🎓 Matika · 4.–6. třída</p>
+      <h1>Římské číslice</h1>
+      <p>Napiš číslo nebo římské číslice. Převedeme to a ukážeme, jak se skládá. 🏛️</p>
+    </section>
+
+    <section class="card calc">
+      <label class="field">
+        <span>Číslo nebo římské číslice</span>
+        <div class="input-money"><input id="vstup" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="2026" maxlength="15"></div>
+      </label>
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"vstup":"MMXXVI"}'>MMXXVI</button>
+        <button type="button" data-hodnoty='{"vstup":"1989"}'>1989</button>
+        <button type="button" data-hodnoty='{"vstup":"XLIX"}'>XLIX</button>
+        <button type="button" data-hodnoty='{"vstup":"3999"}'>3999 (největší)</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label" id="vysledekLabel">Římsky</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div class="kosticky" id="kosticky"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Tabulka římských číslic</h2>
+      <table class="breakdown">
+        <tbody>
+          <tr><td>I</td><td>1</td></tr>
+          <tr><td>V</td><td>5</td></tr>
+          <tr><td>X</td><td>10</td></tr>
+          <tr><td>L</td><td>50</td></tr>
+          <tr><td>C</td><td>100</td></tr>
+          <tr><td>D</td><td>500</td></tr>
+          <tr><td>M</td><td>1000</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Pravidla zápisu římských číslic</h2>
+      <ol>
+        <li>Číslice se <strong>sčítají</strong>, když jdou od největší k nejmenší: XVI = 10 + 5 + 1 = 16.</li>
+        <li>Menší číslice <strong>před</strong> větší se <strong>odečítá</strong>: IV = 5 − 1 = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.</li>
+        <li>Stejná číslice může být za sebou <strong>nejvýš třikrát</strong>: III = 3, ale 4 je IV (ne IIII).</li>
+        <li>V, L a D se nikdy neopakují a nikdy se neodečítají.</li>
+      </ol>
+
+      <div class="tip">💡 <strong>Pomůcka na zapamatování:</strong> „<strong>I</strong>van <strong>V</strong>edl <strong>X</strong>énii
+         <strong>L</strong>esem <strong>C</strong>estou <strong>D</strong>o <strong>M</strong>ěsta“ = I, V, X, L, C, D, M od nejmenší.</div>
+
+      <h2>Jak převést číslo na římské číslice?</h2>
+      <p>Rozlož číslo na tisíce, stovky, desítky a jednotky a každou část zapiš zvlášť:
+         <strong>1989 = 1000 + 900 + 80 + 9 = M + CM + LXXX + IX = MCMLXXXIX</strong>.</p>
+
+      <h2>Kde se římské číslice používají?</h2>
+      <ul>
+        <li>Letopočty na budovách a v titulcích filmů (MMXXVI = 2026).</li>
+        <li>Století: XXI. století.</li>
+        <li>Jména panovníků: Karel IV., Jindřich VIII.</li>
+        <li>Ciferníky hodin a číslování kapitol.</li>
+      </ul>
+
+      <h2>Časté otázky</h2>
+      <h3>Proč jen do 3999?</h3>
+      <p>Pro 5000 a víc obyčejné římské číslice nemají znak. Římané větší čísla psali s pruhem nad číslicí
+         (pruh = krát tisíc), ale ve škole se to obvykle nepoužívá.</p>
+      <h3>Jak se zapíše nula?</h3>
+      <p>Nijak. Římané nulu jako číslo neznali.</p>
+
+      <p class="note">Převod je orientační pomůcka ke kontrole, pravidla zápisu se ve starých textech někdy lišila.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/rimske-cislice.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trojčlenka online – přímá i nepřímá úměra s vysvětlením</title>
+  <meta name="description" content="Trojčlenka online s vysvětlením: přímá i nepřímá úměra, šipky a postup krok za krokem. Spočítej rohlíky, dělníky i cestu autem.">
+  <meta property="og:title" content="Trojčlenka se šipkami: konečně jí porozumíš">
+  <meta property="og:description" content="Přímá i nepřímá úměra s postupem a šipkami. Zadej 3 čísla, čtvrté dopočítáme.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/trojclenka">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/trojclenka">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-trojclenka.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:80%;--y:6%;--s:3rem;--d:5s">↑</span>
+      <span class="sym" style="--x:90%;--y:52%;--s:3rem;--d:7s">↓</span>
+      <span class="sym" style="--x:66%;--y:60%;--s:1.8rem;--d:6s">x</span>
+      <p class="stitek">🎓 Matika · 7. třída</p>
+      <h1>Trojčlenka</h1>
+      <p>Tři čísla znáš, čtvrté dopočítáme. Přímá i nepřímá úměra, se šipkami. ⬆️⬇️</p>
+    </section>
+
+    <section class="card calc">
+      <p class="field-title">Jaká je to úměra?</p>
+      <div class="toggle" role="radiogroup" aria-label="Druh úměry">
+        <label><input type="radio" name="druh" value="prima" checked><span>Přímá <small>víc → víc</small></span></label>
+        <label><input type="radio" name="druh" value="neprima"><span>Nepřímá <small>víc → míň</small></span></label>
+      </div>
+
+      <div class="row2">
+        <label class="field"><span>Když je tohle…</span><div class="input-money"><input id="a1" type="number" inputmode="decimal" step="any" value="3"></div></label>
+        <label class="field"><span>…je tohle</span><div class="input-money"><input id="b1" type="number" inputmode="decimal" step="any" value="12"></div></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Když je tohle…</span><div class="input-money"><input id="a2" type="number" inputmode="decimal" step="any" value="7"></div></label>
+        <label class="field"><span>…je kolik?</span><div class="input-money"><input type="text" value="x" disabled aria-label="Hledaná hodnota"></div></label>
+      </div>
+
+      <p class="field-title">Zkus příklad:</p>
+      <div class="priklady">
+        <button type="button" data-hodnoty='{"druh":"prima","a1":3,"b1":12,"a2":7}'>🥐 3 rohlíky za 12 Kč, kolik 7?</button>
+        <button type="button" data-hodnoty='{"druh":"neprima","a1":4,"b1":6,"a2":3}'>👷 4 dělníci 6 dní, 3 dělníci?</button>
+        <button type="button" data-hodnoty='{"druh":"neprima","a1":60,"b1":3,"a2":90}'>🚗 60 km/h 3 h, 90 km/h?</button>
+        <button type="button" data-hodnoty='{"druh":"prima","a1":5,"b1":350,"a2":2}'>🍫 5 kg za 350 Kč, 2 kg?</button>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">x =</p>
+      <p class="result-big" id="vysledek">–</p>
+      <div class="kresba" id="sipky" aria-hidden="true"></div>
+
+      <div class="postup">
+        <h3>🧠 Postup</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Co je trojčlenka?</h2>
+      <p>Trojčlenka je postup, jak ze <strong>tří známých čísel</strong> dopočítat čtvrté. Funguje u veličin, které na sobě
+         závisí: cena a počet kusů, počet dělníků a čas, rychlost a doba jízdy.</p>
+
+      <h2>Přímá úměra: víc → víc</h2>
+      <p>Když jednoho přibývá, přibývá i druhého (a stejně rychle). Víc rohlíků = víc peněz.
+         <strong>Šipky kreslíš stejným směrem.</strong></p>
+      <span class="vzorec">3 rohlíky … 12 Kč<br>7 rohlíků … x Kč<br>x = 12 · 7/3 = 28 Kč</span>
+
+      <h2>Nepřímá úměra: víc → míň</h2>
+      <p>Když jednoho přibývá, druhého ubývá. Víc dělníků = méně dní práce. <strong>Šipky kreslíš opačně.</strong></p>
+      <span class="vzorec">4 dělníci … 6 dní<br>3 dělníci … x dní<br>x = 6 · 4/3 = 8 dní</span>
+
+      <div class="tip">💡 <strong>Jak poznat, jestli je přímá nebo nepřímá?</strong> Zeptej se: „Když bude víc ___, bude víc
+         nebo míň ___?“ Víc a víc = přímá. Víc a míň = nepřímá.</div>
+
+      <h2>Postup se šipkami</h2>
+      <ol>
+        <li>Napiš pod sebe, co k čemu patří (stejné jednotky pod sebe).</li>
+        <li>Nakresli šipku od x k číslu nad ním.</li>
+        <li>U druhé dvojice šipku stejně (přímá) nebo obráceně (nepřímá).</li>
+        <li>Zlomek piš <strong>ve směru šipky</strong>: odkud šipka vychází, to je v čitateli.</li>
+      </ol>
+
+      <h2>Časté otázky</h2>
+      <h3>Dá se trojčlenka použít na procenta?</h3>
+      <p>Ano! 100 % … 350 Kč, 20 % … x Kč. Je to přímá úměra: x = 350 · 20/100 = 70 Kč.
+         Na procenta máme i <a href="procenta.html">samostatnou kalkulačku</a>.</p>
+      <h3>Co když to není úměra vůbec?</h3>
+      <p>Třeba věk a výška: dvakrát starší člověk není dvakrát vyšší. Tady trojčlenka nefunguje.</p>
+
+      <p class="note">Výsledky zaokrouhlujeme, proto je berte jako orientační.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="prumer-znamek.html">📚 Průměr známek</a>
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/trojclenka.js"></script>
+</body>
+</html>

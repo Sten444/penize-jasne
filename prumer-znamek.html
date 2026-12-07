@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Průměr známek s váhou – kalkulačka jako v Bakalářích</title>
+  <meta name="description" content="Spočítej si průměr známek i s váhou, jako v Bakalářích. Hned uvidíš, co ti vyjde na vysvědčení a kolik jedniček potřebuješ na lepší známku.">
+  <meta property="og:title" content="Kolik mi vyjde na vysvědčení? Kalkulačka průměru známek">
+  <meta property="og:description" content="Naklikej známky i s váhou a zjisti průměr. Ukáže i to, kolik jedniček potřebuješ na lepší známku.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/prumer-znamek">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/prumer-znamek">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-prumer-znamek.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="skola">
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#skola">🎓 Škola</a>
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <section class="skola-hero">
+      <span class="sym" style="--x:78%;--y:8%;--s:3rem;--d:5s">1</span>
+      <span class="sym" style="--x:88%;--y:55%;--d:7s">★</span>
+      <span class="sym" style="--x:64%;--y:62%;--s:1.8rem;--d:6s">÷</span>
+      <p class="stitek">🎓 Škola · známky</p>
+      <h1>Průměr známek</h1>
+      <p>Naklikej známky a hned uvidíš, co ti vyjde na vysvědčení. 📚</p>
+    </section>
+
+    <section class="card calc">
+      <p class="field-title">1. Vyber váhu známky <small class="optional">(v Bakalářích je u každé známky)</small></p>
+      <div class="toggle" role="radiogroup" aria-label="Váha známky">
+        <label><input type="radio" name="vaha" value="1" checked><span>1 <small>zkoušení</small></span></label>
+        <label><input type="radio" name="vaha" value="2"><span>2 <small>test</small></span></label>
+        <label><input type="radio" name="vaha" value="3"><span>3 <small>písemka</small></span></label>
+        <label><input type="radio" name="vaha" value="5"><span>5 <small>čtvrtletka</small></span></label>
+      </div>
+
+      <p class="field-title">2. Klikni na známku</p>
+      <div class="znamky" id="tlacitka">
+        <button class="znamka z1" type="button" data-z="1" aria-label="Přidat jedničku">1</button>
+        <button class="znamka z2" type="button" data-z="2" aria-label="Přidat dvojku">2</button>
+        <button class="znamka z3" type="button" data-z="3" aria-label="Přidat trojku">3</button>
+        <button class="znamka z4" type="button" data-z="4" aria-label="Přidat čtyřku">4</button>
+        <button class="znamka z5" type="button" data-z="5" aria-label="Přidat pětku">5</button>
+      </div>
+
+      <div class="seznam-znamek" id="seznam" aria-live="polite"></div>
+      <p class="hint">Klepnutím na známku v seznamu ji smažeš. <button type="button" id="smazat" class="link-btn">Smazat vše</button></p>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Tvůj průměr</p>
+      <p class="result-big" id="prumer">–</p>
+      <p class="result-sub" id="vysvedceni">Přidej aspoň jednu známku.</p>
+
+      <div class="teplomer" aria-hidden="true"><b id="jezdec"></b></div>
+      <div class="teplomer-popis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+
+      <div class="tip" id="rada" hidden></div>
+
+      <div class="postup">
+        <h3>🧠 Jak se to počítá</h3>
+        <ol id="postup"></ol>
+      </div>
+
+      <button class="share" id="share" type="button">📤 Poslat kámošům</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Jak vypočítat průměr známek?</h2>
+      <p>Sečti všechny známky a vyděl je jejich počtem. Máš-li známky <strong>1, 2, 2 a 3</strong>:</p>
+      <span class="vzorec">(1 + 2 + 2 + 3) : 4 = 2</span>
+
+      <h2>Jak vypočítat průměr známek s váhou?</h2>
+      <p>Většina škol (a Bakaláři) dává známkám různou <strong>váhu</strong>. Písemka má třeba váhu 3,
+         zkoušení váhu 1. Známka s váhou 3 se počítá, jako bys ji dostal třikrát.</p>
+      <ol>
+        <li>Každou známku vynásob její váhou.</li>
+        <li>Výsledky sečti.</li>
+        <li>Vyděl to součtem všech vah.</li>
+      </ol>
+      <span class="vzorec">průměr = (známka × váha + …) : (součet vah)</span>
+      <p><strong>Příklad:</strong> jednička z písemky (váha 3) a čtyřka ze zkoušení (váha 1):
+         (1 × 3 + 4 × 1) : (3 + 1) = 7 : 4 = <strong>1,75</strong>. Bez vah by vyšlo 2,5. Váha dělá hodně!</p>
+
+      <div class="tip">💡 <strong>Fígl:</strong> Nejvíc ti pomůže dobrá známka s velkou váhou.
+         Jedna jednička z čtvrtletky (váha 5) udělá víc než čtyři jedničky ze zkoušení.</div>
+
+      <h2>Jaký průměr je na jakou známku?</h2>
+      <p>Na vysvědčení se průměr obvykle zaokrouhluje: do 1,49 je to spíš jednička, od 1,5 do 2,49 dvojka a tak dál.
+         <strong>Rozhoduje ale vždycky učitel.</strong> Průměr je jen vodítko a učitel bere v úvahu i snahu, aktivitu
+         nebo to, jestli se zlepšuješ. Hlavně u průměru kolem ,5 se vyplatí zabrat.</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Proč mi v Bakalářích vychází jiný průměr?</h3>
+      <p>Nejspíš máš jinou váhu u některé známky, nebo učitel použil známky s mínusem (třeba 1−). Ty se obvykle
+         počítají jako 1,5. Zkontroluj váhy, kalkulačka počítá úplně stejně jako Bakaláři.</p>
+
+      <h3>Jak spočítat průměr na přijímačky?</h3>
+      <p>Některé střední školy dávají body za průměr z vysvědčení. Sečti známky ze všech předmětů na vysvědčení
+         a vyděl je počtem předmětů. Tady váhy nepoužívej (všechny předměty mají váhu 1). Jak se body počítají,
+         najdeš v kritériích přijímacího řízení dané školy.</p>
+
+      <h3>Kolik jedniček potřebuju na lepší známku?</h3>
+      <p>Kalkulačka ti to spočítá sama. Nad výsledkem uvidíš, kolik jedniček s vybranou váhou potřebuješ,
+         aby průměr klesl pod hranici lepší známky.</p>
+
+      <p class="note">Výpočet je orientační. O výsledné známce na vysvědčení vždy rozhoduje vyučující.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="zlomky.html">🍫 Zlomky</a>
+        <a href="procenta.html">💯 Procenta</a>
+        <a href="trojclenka.html">⬆️ Trojčlenka</a>
+        <a href="obvod-obsah.html">📐 Obvod a obsah</a>
+        <a href="objem.html">📦 Objem a povrch</a>
+        <a href="pythagorova-veta.html">◺ Pythagorova věta</a>
+        <a href="prevody-jednotek.html">🪜 Převody jednotek</a>
+        <a href="rimske-cislice.html">🏛️ Římské číslice</a>
+        <a href="rychlost.html">🚴 Rychlost</a>
+        <a href="hustota.html">🧊 Hustota</a>
+        <a href="tlak.html">👠 Tlak</a>
+        <a href="prace.html">💪 Práce</a>
+        <a href="vykon.html">🔋 Výkon</a>
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/skola.js"></script>
+  <script src="js/prumer-znamek.js"></script>
+</body>
+</html>

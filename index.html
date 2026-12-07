@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finanční kalkulačky zdarma – mzda, hypotéka, spoření, DPH</title>
-  <meta name="description" content="Jednoduché finanční kalkulačky pro rok 2026: čistá mzda, splátka hypotéky, spoření a DPH. Zdarma, bez registrace, i na mobilu.">
-  <meta property="og:title" content="Finanční kalkulačky zdarma">
-  <meta property="og:description" content="Mzda, hypotéka, spoření, DPH. Spočítáno za pár sekund.">
+  <title>Kalkulačky zdarma – mzda, hypotéka, DPH, BARF a další</title>
+  <meta name="description" content="Jednoduché online kalkulačky zdarma a bez registrace: čistá mzda 2026, splátka hypotéky, spoření, DPH, krmná dávka BARF pro kočky a další.">
+  <meta property="og:title" content="Kalkulačky zdarma – spočítej si cokoli">
+  <meta property="og:description" content="Mzda, hypotéka, spoření, DPH, BARF pro kočky… Spočítáno za pár sekund, bez registrace.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/">
   <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <!-- HLAVICKA -->
   <header class="top">
     <div class="top-in">
-      <a href="index.html" class="logo">💰 Peníze<span>Jasně</span></a>
-      <nav class="nav" aria-label="Kalkulačky">
-        <a href="cista-mzda.html">Čistá mzda</a>
-        <a href="hypoteka.html">Hypotéka</a>
-        <a href="sporeni.html">Spoření</a>
-        <a href="dph.html">DPH</a>
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
       </nav>
     </div>
   </header>
@@ -31,45 +31,71 @@
 
   <main class="wrap wide">
     <section class="hero">
-      <h1>Finanční kalkulačky<br><span>jasně a bez registrace</span></h1>
-      <p class="lead">Spočítej si, kolik vyděláš, kolik zaplatíš a kolik naspoříš. Aktualizováno pro rok 2026.</p>
+      <h1>Kalkulačky<br><span>zdarma a bez registrace</span></h1>
+      <p class="lead">Spočítej si mzdu, hypotéku, spoření nebo krmení pro kočku. Za pár sekund, i na mobilu.</p>
+      <input id="hledat" class="search" type="search" placeholder="🔍 Najdi kalkulačku… (např. mzda, kočka)" aria-label="Hledat kalkulačku">
     </section>
 
-    <!-- Rozcestník: každá karta = jedna kalkulačka. Novou přidáš zkopírováním jedné <a class="tile">. -->
-    <section class="tiles">
-      <a class="tile" href="cista-mzda.html">
-        <span class="tile-icon">💼</span>
-        <h2>Čistá mzda</h2>
-        <p>Kolik ti z hrubé mzdy přijde na účet, včetně slev na děti.</p>
-      </a>
-      <a class="tile" href="hypoteka.html">
-        <span class="tile-icon">🏠</span>
-        <h2>Hypotéka</h2>
-        <p>Měsíční splátka a kolik bance zaplatíš na úrocích.</p>
-      </a>
-      <a class="tile" href="sporeni.html">
-        <span class="tile-icon">📈</span>
-        <h2>Spoření</h2>
-        <p>Kolik budeš mít za 10, 20 nebo 30 let díky složenému úročení.</p>
-      </a>
-      <a class="tile" href="dph.html">
-        <span class="tile-icon">🧾</span>
-        <h2>DPH</h2>
-        <p>Přičti nebo odečti DPH 21 % či 12 % jedním kliknutím.</p>
-      </a>
-      <div class="tile soon">
-        <span class="tile-icon">🛠️</span>
-        <h2>Brzy přibude</h2>
-        <p>Mzda na DPP, rodičovská, inflace, srovnání OSVČ a zaměstnance.</p>
+    <!-- NOVÁ KALKULAČKA: zkopíruj jednu <a class="tile"> do správné kategorie.
+         data-hledat = slova, podle kterých ji najde vyhledávání. -->
+
+    <section class="category" id="penize">
+      <h2>💰 Peníze a práce</h2>
+      <p>Mzda, úvěry, spoření a daně.</p>
+      <div class="tiles">
+        <a class="tile" href="cista-mzda.html" data-hledat="hrubá mzda plat výplata daň sociální zdravotní pojištění děti">
+          <span class="tile-icon">💼</span>
+          <h3>Čistá mzda</h3>
+          <p>Kolik ti z hrubé mzdy přijde na účet, včetně slev na děti.</p>
+        </a>
+        <a class="tile" href="hypoteka.html" data-hledat="úvěr půjčka splátka úrok byt dům bydlení">
+          <span class="tile-icon">🏠</span>
+          <h3>Hypotéka</h3>
+          <p>Měsíční splátka a kolik bance zaplatíš na úrocích.</p>
+        </a>
+        <a class="tile" href="sporeni.html" data-hledat="investice úrok složené úročení fond důchod">
+          <span class="tile-icon">📈</span>
+          <h3>Spoření</h3>
+          <p>Kolik budeš mít za 10, 20 nebo 30 let díky složenému úročení.</p>
+        </a>
+        <a class="tile" href="dph.html" data-hledat="daň z přidané hodnoty faktura cena bez s dph 21 12">
+          <span class="tile-icon">🧾</span>
+          <h3>DPH</h3>
+          <p>Přičti nebo odečti DPH 21 % či 12 % jedním kliknutím.</p>
+        </a>
       </div>
     </section>
+
+    <section class="category" id="mazlicci">
+      <h2>🐾 Mazlíčci</h2>
+      <p>Krmení a péče o zvířata.</p>
+      <div class="tiles">
+        <a class="tile" href="barf-kocka.html" data-hledat="kočka kotě krmení syrové maso dávka strava kočky">
+          <span class="tile-icon">🐈</span>
+          <h3>BARF pro kočky</h3>
+          <p>Denní dávka syrové stravy: maso, kosti, játra i nákup na týden.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="category">
+      <div class="tiles">
+        <div class="tile soon">
+          <span class="tile-icon">🛠️</span>
+          <h3>Brzy přibude</h3>
+          <p>Mzda na DPP, rodičovská, inflace, BARF pro psy, spotřeba auta, BMI…</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="no-results" id="nic" hidden>Takovou kalkulačku zatím nemáme. Zkus jiné slovo.</p>
 
     <div class="ad-slot">Místo pro reklamu</div>
 
     <article class="card content">
       <h2>Proč tyhle kalkulačky?</h2>
       <p>Každá kalkulačka počítá přímo ve tvém prohlížeči: nic neukládáme a nikam neodesíláme.
-         Výsledek můžeš sdílet odkazem a kalkulačky aktualizujeme podle pravidel pro aktuální rok.</p>
+         Výsledek můžeš sdílet odkazem a kalkulačky aktualizujeme podle aktuálních pravidel a sazeb.</p>
     </article>
   </main>
 
@@ -79,9 +105,10 @@
       <a href="index.html">Všechny kalkulačky</a> ·
       <a href="ochrana-soukromi.html">Ochrana soukromí</a>
     </nav>
-    <p>© 2026 PenízeJasně · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
   </footer>
 <!-- /PATICKA -->
   <script src="js/spolecne.js"></script>
+  <script src="js/rozcestnik.js"></script>
 </body>
 </html>

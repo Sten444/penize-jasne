@@ -77,7 +77,10 @@ for (const soubor of stranky) {
     html = nastavVHead(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${adresaStranky(soubor)}">`);
     // og:url a og:image = náhled při sdílení na Facebooku, WhatsAppu, Messengeru…
     html = nastavVHead(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${adresaStranky(soubor)}">`);
-    html = nastavVHead(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${DOMENA}/og.png">`);
+    // Vlastní obrázek stránky (např. og-barf-kocka.png), jinak společný og.png
+    const vlastniOg = `og-${soubor.replace(/\.html$/, '')}.png`;
+    const og = fs.existsSync(path.join(KOREN, vlastniOg)) ? vlastniOg : 'og.png';
+    html = nastavVHead(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${DOMENA}/${og}">`);
   }
 
   if (!html.includes('rel="icon"')) {
@@ -104,14 +107,15 @@ console.log('✔ sitemap.xml, robots.txt');
 // ---------- 4) dist/ ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST);
-for (const polozka of [...stranky, ...VEREJNE]) {
+const ogObrazky = fs.readdirSync(KOREN).filter((f) => /^og-.+\.png$/.test(f));
+for (const polozka of [...stranky, ...VEREJNE, ...ogObrazky]) {
   const zdroj = path.join(KOREN, polozka);
   if (!fs.existsSync(zdroj)) continue;
   if (polozka.endsWith('.html')) {
     // Odkazy na vlastní stránky → čisté adresy. Zdrojové soubory si .html nechávají,
     // aby šly otevřít i dvojklikem z disku.
     const html = fs.readFileSync(zdroj, 'utf8')
-      .replace(/href="([a-z0-9-]+\.html)"/g, (_, soubor) => `href="${cesta(soubor)}"`);
+      .replace(/href="([a-z0-9-]+\.html)(#[^"]*)?"/g, (_, soubor, kotva = '') => `href="${cesta(soubor)}${kotva}"`);
     fs.writeFileSync(path.join(DIST, polozka), html);
   } else {
     fs.cpSync(zdroj, path.join(DIST, polozka), { recursive: true });

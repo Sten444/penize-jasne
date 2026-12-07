@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BARF kalkulačka pro kočky – kolik krmit a v jakém poměru</title>
-  <meta name="description" content="Spočítejte denní dávku syrové stravy (BARF) pro kočku i kotě: kolik gramů masa, kostí, jater a vnitřností denně i na celý týden. Zdarma.">
+  <meta name="description" content="Spočítejte denní dávku syrové stravy (BARF) pro kočku i kotě: kolik gramů masa, kostí a vnitřností denně i na celý týden. Zdarma.">
   <meta property="og:title" content="Kolik BARFu sní tvoje kočka? Kalkulačka dávky">
   <meta property="og:description" content="Zadej váhu a věk kočky a hned uvidíš denní dávku masa, kostí a vnitřností i nákup na celý týden.">
   <meta property="og:type" content="website">
@@ -98,14 +98,12 @@
       <div class="bar" aria-hidden="true">
         <div class="bar-net" id="barMaso"></div>
         <div class="bar-ins" id="barKosti"></div>
-        <div class="bar-tax" id="barJatra"></div>
-        <div class="bar-organ" id="barOrgany"></div>
+        <div class="bar-tax" id="barVnitrnosti"></div>
       </div>
       <ul class="legend">
         <li><i class="dot net"></i>Svalovina 80 %</li>
         <li><i class="dot ins"></i>Kosti 10 %</li>
-        <li><i class="dot tax"></i>Játra 5 %</li>
-        <li><i class="dot organ"></i>Vnitřnosti 5 %</li>
+        <li><i class="dot tax"></i>Vnitřnosti 10 %</li>
       </ul>
 
       <table class="breakdown">
@@ -113,8 +111,7 @@
         <tbody>
           <tr><td>Svalovina <small class="optional">(maso, z toho ~⅛ srdce)</small></td><td id="dMaso"></td><td id="tMaso"></td></tr>
           <tr><td>Jedlé syrové kosti</td><td id="dKosti"></td><td id="tKosti"></td></tr>
-          <tr><td>Játra</td><td id="dJatra"></td><td id="tJatra"></td></tr>
-          <tr><td>Jiné vnitřnosti <small class="optional">(ledviny, slezina)</small></td><td id="dOrgany"></td><td id="tOrgany"></td></tr>
+          <tr><td>Vnitřnosti <small class="optional">(játra, ledviny, slezina)</small></td><td id="dVnitrnosti"></td><td id="tVnitrnosti"></td></tr>
           <tr class="total"><td>Celkem</td><td id="dCelkem"></td><td id="tCelkem"></td></tr>
         </tbody>
       </table>
@@ -126,30 +123,6 @@
 
       <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
       <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
-    </section>
-
-    <section class="card menu" id="jidelnicek">
-      <h2>🍗 Ukázkový týden od chovatele</h2>
-      <p class="lead">Takhle krmíme naši kočku, která chodí ven na vodítku. Gramy jsou
-         <strong>přepočítané podle váhy tvé kočky</strong> výše, pro 2 krmení denně.</p>
-
-      <div class="week" id="tyden"></div>
-
-      <p class="menu-ratio">V průměru za týden: <span id="pomerTydne"></span>
-        <small class="optional">(přibližně; kost v křídlech a krcích počítáme ~45 % a ~35 %)</small></p>
-
-      <h3>Tipy z praxe</h3>
-      <ul class="tips">
-        <li><strong>Křídla</strong> kočka sní skoro celá, nechá jen tvrdou kost. Jsou to maso i kosti v jednom.</li>
-        <li><strong>Jednodenní kuřátka</strong> jsou celá kořist: maso, kosti i vnitřnosti najednou.</li>
-        <li><strong>Střídej druhy masa.</strong> Základ je drůbež, hovězí jen občas na zpestření.</li>
-        <li>Na zpestření se hodí maso z <strong>barfshopu</strong>: pštros, žabí stehýnka a podobně.</li>
-        <li><strong>Játra drž drůbeží</strong> a dávej je v malých porcích, víc jater neznamená lépe.</li>
-        <li>Každý den přidej <strong>taurin a rybí olej</strong> podle návodu na balení.</li>
-        <li>Porce si v neděli <strong>rozvaž na celý týden</strong> do krabiček a zamraz, rozmrazuj den předem v lednici.</li>
-      </ul>
-      <p class="note">Je to inspirace od jednoho chovatele, ne jediný správný jídelníček. Koťata potřebují
-         víc krmení denně a březí či nemocné kočky konzultuj s veterinářem.</p>
     </section>
 
     <div class="ad-slot">Místo pro reklamu</div>
@@ -169,10 +142,10 @@
       <p>Kalkulačka je startovní bod. <strong>Sleduj postavu kočky</strong> (žebra nahmatáš, ale nevidíš)
          a dávku upravuj o 10 % podle toho, jestli přibírá nebo hubne.</p>
 
-      <h2>Poměr 80 / 10 / 5 / 5</h2>
+      <h2>Poměr 80 / 10 / 10</h2>
       <p>Nejrozšířenější model složení: <strong>80 %</strong> svalovina (včetně srdce, přirozeného zdroje taurinu),
-         <strong>10 %</strong> jedlé kosti (zdroje uvádí 6–10 %), <strong>5 %</strong> játra a <strong>5 %</strong>
-         jiné vylučovací orgány (ledviny, slezina). Poměr stačí dodržet v průměru za týden, ne v každé misce.</p>
+         <strong>10 %</strong> jedlé kosti (zdroje uvádí 6–10 %) a <strong>10 %</strong> vnitřnosti
+         (zhruba napůl játra a napůl ledviny či slezina). Poměr stačí dodržet v průměru za týden, ne v každé misce.</p>
 
       <h2>Časté otázky</h2>
       <h3>Jaké kosti můžu dát?</h3>
@@ -191,6 +164,14 @@
       <h3>Jak na kočku přejít na BARF?</h3>
       <p>Postupně, během 1–3 týdnů: přimíchávej syrové maso do dosavadního krmiva a jeho podíl zvyšuj.
          Začni jedním druhem masa (třeba kuřecím), další druhy přidávej postupně.</p>
+
+      <h3>Naučí se BARF každá kočka?</h3>
+      <p>Ne vždycky. Kočky si chuť na jídlo zafixují v mládí. Dospělá kočka zvyklá roky na granule nebo kapsičky
+         syrové maso často odmítá a některá si na něj <strong>nezvykne nikdy</strong>. Nejjednodušší je proto
+         <strong>začít už u kotěte</strong>, které bere nové chutě mnohem ochotněji.</p>
+      <p>U dospělé kočky buď trpělivý a přechod klidně natáhni na týdny. <strong>Nikdy ji nenech hladovět</strong>,
+         aby maso „musela“ sníst. Kočka, která několik dní nejí, může dostat vážné onemocnění jater
+         (jaterní lipidózu). Když maso dlouhodobě odmítá, nech ji u kvalitního hotového krmiva.</p>
 
       <h3>Na co si dát pozor?</h3>
       <ul>
@@ -212,6 +193,7 @@
         <a href="hypoteka.html">🏠 Hypotéka</a>
         <a href="sporeni.html">📈 Spoření</a>
         <a href="dph.html">🧾 DPH</a>
+        <a href="barf-pes.html">🐕 BARF pro psy</a>
       </div>
     </section>
 <!-- /DALSI -->

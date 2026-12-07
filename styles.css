@@ -89,7 +89,6 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--brand); }
 .input-money input[type="text"] { font-weight: 600; }
 .field-title { font-weight: 600; margin: 0 0 6px; }
 .optional { color: var(--muted); font-weight: 400; }
-.bar-organ, .dot.organ { background: #8b5cf6; }
 
 /* ----- Rozcestník: kategorie a hledání ----- */
 .search {
@@ -101,19 +100,6 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--brand); }
 .category > h2 { font-size: 1.3rem; margin: 0 0 4px; }
 .category > p { color: var(--muted); margin: 0; }
 .no-results { text-align: center; color: var(--muted); }
-
-/* ----- Ukázkový jídelníček ----- */
-.menu h2 { margin-top: 0; }
-.menu h3 { font-size: 1.05rem; margin: 18px 0 6px; }
-.week { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.day { background: #f7f8fb; border-radius: 12px; padding: 12px 14px; }
-.day h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand); }
-.meal-time { margin: 8px 0 2px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.day ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
-.day li { margin: 2px 0; }
-.day li b { font-variant-numeric: tabular-nums; }
-.menu-ratio { font-size: .9rem; margin: 14px 0 0; }
-.tips li { margin-bottom: 6px; }
 
 .small-table { font-size: .9rem; margin-top: 10px; }
 .small-table thead td { font-weight: 700; color: var(--muted); }

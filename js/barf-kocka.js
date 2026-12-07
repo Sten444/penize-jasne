@@ -18,8 +18,8 @@ const DAVKY = {
   zhubnout: { procento: 2,   rozmezi: [1.5, 2], krmeni: 2 },
 };
 
-// Složení podle modelu 80/10/5/5
-const SLOZENI = { maso: 0.8, kosti: 0.1, jatra: 0.05, organy: 0.05 };
+// Složení podle modelu 80/10/10 (vnitřnosti = zhruba napůl játra a napůl ledviny/slezina)
+const SLOZENI = { maso: 0.8, kosti: 0.1, vnitrnosti: 0.1 };
 
 // ---------- 1) VÝPOČET ----------
 function spocitejBarf(vahaKg, vek, aktivita, cil) {
@@ -46,45 +46,6 @@ function spocitejBarf(vahaKg, vek, aktivita, cil) {
   };
 }
 
-// ---------- UKÁZKOVÝ TÝDEN OD CHOVATELE ----------
-// Každá surovina: z čeho se skládá (m = svalovina, k = kost, j = játra, o = jiné vnitřnosti).
-// Podíl kosti v křídlech a krcích je přibližný (zdroje uvádí křídla ~40–46 %, krky ~25–36 %).
-const SUROVINY = {
-  kurSval:  { nazev: 'kuřecí svalovina', m: 1 },
-  krutSval: { nazev: 'krůtí svalovina', m: 1 },
-  hovezi:   { nazev: 'hovězí svalovina', m: 1 },
-  exotika:  { nazev: 'zpestření z barfshopu (pštros, žabí stehýnka…)', m: 1 },
-  srdicka:  { nazev: 'kuřecí srdíčka', m: 1 },
-  zaludky:  { nazev: 'kuřecí žaludky', m: 1 },
-  kridla:   { nazev: 'kuřecí křídla', m: 0.55, k: 0.45 },
-  krky:     { nazev: 'kuřecí krky', m: 0.65, k: 0.35 },
-  kurata:   { nazev: 'jednodenní kuřátka (celá kořist)', m: 0.8, k: 0.1, j: 0.05, o: 0.05 },
-  jatra:    { nazev: 'drůbeží játra', j: 1 },
-  droby:    { nazev: 'králičí droby (mix)', o: 1 },
-};
-
-// Čísla = % denní dávky (ráno + večer = 100). Gramy se dopočítají podle váhy kočky.
-const TYDEN = [
-  { den: 'Pondělí', rano: [['kurSval', 50]], vecer: [['kridla', 50]] },
-  { den: 'Úterý',   rano: [['krutSval', 40], ['jatra', 10]], vecer: [['srdicka', 25], ['kurSval', 25]] },
-  { den: 'Středa',  rano: [['krky', 40], ['kurSval', 10]], vecer: [['krutSval', 35], ['droby', 15]] },
-  { den: 'Čtvrtek', rano: [['kurata', 50]], vecer: [['zaludky', 20], ['krutSval', 30]] },
-  { den: 'Pátek',   rano: [['kridla', 50]], vecer: [['kurSval', 40], ['jatra', 10]] },
-  { den: 'Sobota',  rano: [['hovezi', 35], ['droby', 15]], vecer: [['krutSval', 25], ['srdicka', 25]] },
-  { den: 'Neděle',  rano: [['exotika', 50]], vecer: [['krky', 30], ['jatra', 10], ['kurSval', 10]] },
-];
-
-// Skutečný poměr týdne (ať text na stránce vždy odpovídá datům výše)
-function pomerTydne() {
-  const s = { m: 0, k: 0, j: 0, o: 0 };
-  let celkem = 0;
-  for (const d of TYDEN) for (const [id, podil] of [...d.rano, ...d.vecer]) {
-    celkem += podil;
-    for (const k of Object.keys(s)) s[k] += podil * (SUROVINY[id][k] || 0);
-  }
-  return Object.fromEntries(Object.entries(s).map(([k, v]) => [k, (v / celkem) * 100]));
-}
-
 // ---------- 2) STRÁNKA ----------
 const g =(n) => (n >= 1000 ? (n / 1000).toLocaleString('cs-CZ', { maximumFractionDigits: 2 }) + ' kg' : Math.round(n) + ' g');
 const vybrane = (jmeno) => document.querySelector(`input[name="${jmeno}"]:checked`).value;
@@ -109,18 +70,15 @@ function prekresli() {
 
   $('barMaso').style.width = SLOZENI.maso * 100 + '%';
   $('barKosti').style.width = SLOZENI.kosti * 100 + '%';
-  $('barJatra').style.width = SLOZENI.jatra * 100 + '%';
-  $('barOrgany').style.width = SLOZENI.organy * 100 + '%';
+  $('barVnitrnosti').style.width = SLOZENI.vnitrnosti * 100 + '%';
 
   $('hlavickaDavka').textContent = `Na ${dni} ${dni === 1 ? 'den' : dni < 5 ? 'dny' : 'dní'}`;
-  for (const [klic, id] of [['maso', 'Maso'], ['kosti', 'Kosti'], ['jatra', 'Jatra'], ['organy', 'Organy']]) {
+  for (const [klic, id] of [['maso', 'Maso'], ['kosti', 'Kosti'], ['vnitrnosti', 'Vnitrnosti']]) {
     $('d' + id).textContent = g(v.slozeni[klic]);
     $('t' + id).textContent = g(v.slozeni[klic] * dni);
   }
   $('dCelkem').textContent = g(v.denne);
   $('tCelkem').textContent = g(v.denne * dni);
-
-  vykresliTyden(v.denne);
 
   ulozDoAdresy({
     vaha, vek, dni,
@@ -128,24 +86,6 @@ function prekresli() {
     krmeni: krmeniRucne ? krmeni : null,
   });
 }
-
-function vykresliTyden(denne) {
-  const porce = (polozky) => polozky
-    .map(([id, podil]) => `<li><b>${Math.round((denne * podil) / 100)} g</b> ${SUROVINY[id].nazev}</li>`)
-    .join('');
-  $('tyden').innerHTML = TYDEN.map((d) => `
-    <div class="day">
-      <h3>${d.den}</h3>
-      <p class="meal-time">Ráno</p><ul>${porce(d.rano)}</ul>
-      <p class="meal-time">Večer</p><ul>${porce(d.vecer)}</ul>
-    </div>`).join('');
-}
-
-// Poměr týdne se vypíše jednou (nezávisí na váze)
-const pomer = pomerTydne();
-const pct = (n) => n.toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) + ' %';
-$('pomerTydne').textContent =
-  `svalovina ${pct(pomer.m)} · kosti ${pct(pomer.k)} · játra ${pct(pomer.j)} · jiné vnitřnosti ${pct(pomer.o)}`;
 
 // ---------- 3) UDÁLOSTI ----------
 naplnZAdresy(['vaha', 'vek', 'dni']);

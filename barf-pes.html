@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BARF kalkulačka pro psy – kolik syrového masa dát psovi</title>
+  <meta name="description" content="Spočítejte denní dávku syrové stravy (BARF) pro psa i štěně: kolik gramů masa, kostí a vnitřností denně i na celý týden. Zdarma.">
+  <meta property="og:title" content="Kolik BARFu sní tvůj pes? Kalkulačka dávky">
+  <meta property="og:description" content="Zadej váhu a věk psa a hned uvidíš denní dávku masa, kostí a vnitřností i nákup na celý týden.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://penize-jasne.munsterdan.workers.dev/barf-pes">
+  <meta property="og:url" content="https://penize-jasne.munsterdan.workers.dev/barf-pes">
+  <meta property="og:image" content="https://penize-jasne.munsterdan.workers.dev/og-barf-pes.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- HLAVICKA -->
+  <header class="top">
+    <div class="top-in">
+      <a href="index.html" class="logo">🧮 Kalkulačky<span>Zdarma</span></a>
+      <!-- Menu = kategorie na hlavní stránce. Jednotlivé kalkulačky jsou v rozcestníku. -->
+      <nav class="nav" aria-label="Kategorie">
+        <a href="index.html#penize">💰 Peníze</a>
+        <a href="index.html#mazlicci">🐾 Mazlíčci</a>
+        <a href="index.html">Všechny</a>
+      </nav>
+    </div>
+  </header>
+<!-- /HLAVICKA -->
+
+  <main class="wrap">
+    <h1>BARF kalkulačka pro psy</h1>
+    <p class="lead">Kolik syrové stravy dát psovi nebo štěněti denně a kolik z toho masa, kostí a vnitřností.</p>
+
+    <section class="card calc">
+      <label class="field">
+        <span id="vahaLabel">Váha psa</span>
+        <div class="input-money">
+          <input id="vaha" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="20">
+          <span>kg</span>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Věk</span>
+        <select id="vek" class="select">
+          <option value="stene2">Štěně 2–4 měsíce</option>
+          <option value="stene4">Štěně 4–6 měsíců</option>
+          <option value="stene6">Štěně 6–9 měsíců</option>
+          <option value="stene9">Štěně 9–12 měsíců</option>
+          <option value="dospely" selected>Dospělý pes (1–8 let)</option>
+          <option value="senior">Starší pes (8+ let)</option>
+        </select>
+      </label>
+
+      <div id="proDospele">
+        <p class="field-title">Aktivita</p>
+        <div class="toggle" role="radiogroup" aria-label="Aktivita">
+          <label><input type="radio" name="aktivita" value="klidny"><span>Klidný <small>krátké procházky</small></span></label>
+          <label><input type="radio" name="aktivita" value="normalni" checked><span>Běžný <small>1–2 h venku</small></span></label>
+          <label><input type="radio" name="aktivita" value="aktivni"><span>Aktivní <small>sport, práce</small></span></label>
+        </div>
+
+        <p class="field-title">Cíl</p>
+        <div class="toggle" role="radiogroup" aria-label="Cíl">
+          <label><input type="radio" name="cil" value="udrzet" checked><span>Udržet váhu</span></label>
+          <label><input type="radio" name="cil" value="zhubnout"><span>Zhubnout</span></label>
+          <label><input type="radio" name="cil" value="pribrat"><span>Přibrat</span></label>
+        </div>
+      </div>
+
+      <div class="row2">
+        <label class="field">
+          <span>Počet krmení denně</span>
+          <select id="krmeni" class="select">
+            <option value="1">1×</option>
+            <option value="2" selected>2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Připravuji na</span>
+          <div class="input-money small">
+            <input id="dni" type="number" inputmode="numeric" min="1" max="60" step="1" value="7">
+            <span>dní</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <p class="result-label">Denní dávka</p>
+      <p class="result-big" id="denne">0 g</p>
+      <p class="result-sub" id="detail"></p>
+
+      <div class="bar" aria-hidden="true">
+        <div class="bar-net" id="barMaso"></div>
+        <div class="bar-ins" id="barKosti"></div>
+        <div class="bar-tax" id="barVnitrnosti"></div>
+      </div>
+      <ul class="legend">
+        <li><i class="dot net"></i>Svalovina 80 %</li>
+        <li><i class="dot ins"></i>Kosti 10 %</li>
+        <li><i class="dot tax"></i>Vnitřnosti 10 %</li>
+      </ul>
+
+      <table class="breakdown">
+        <thead><tr><td></td><td>Denně</td><td id="hlavickaDavka">Na 7 dní</td></tr></thead>
+        <tbody>
+          <tr><td>Svalovina <small class="optional">(maso, srdce, žaludky)</small></td><td id="dMaso"></td><td id="tMaso"></td></tr>
+          <tr><td>Jedlé syrové kosti</td><td id="dKosti"></td><td id="tKosti"></td></tr>
+          <tr><td>Vnitřnosti <small class="optional">(játra, ledviny, slezina)</small></td><td id="dVnitrnosti"></td><td id="tVnitrnosti"></td></tr>
+          <tr class="total"><td>Celkem</td><td id="dCelkem"></td><td id="tCelkem"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="employer">
+        <strong>Nezapomeň:</strong> k BARFu se běžně přidává zdroj omega-3 (rybí olej) a vitamín E.
+        Co a kolik přidat, ti poradí veterinář nebo návod na balení doplňku.
+      </div>
+
+      <button class="share" id="share" type="button">📤 Sdílet výsledek</button>
+      <p class="share-msg" id="shareMsg" hidden>Odkaz zkopírován ✔</p>
+    </section>
+
+    <div class="ad-slot">Místo pro reklamu</div>
+
+    <article class="card content">
+      <h2>Co je BARF pro psy?</h2>
+      <p>BARF (z angl. <em>Biologically Appropriate Raw Food</em>) je krmení psa syrovou stravou: masem, kostmi
+         a vnitřnostmi, podobně jako by jedl v přírodě. Pes je na rozdíl od kočky <strong>masožravec s přesahem
+         k všežravci</strong>, takže hodně chovatelů přidává i trochu zeleniny nebo ovoce.</p>
+
+      <h2>Kolik syrového masa dát psovi denně?</h2>
+      <ul>
+        <li><strong>Dospělý pes:</strong> obvykle 2–3 % ideální tělesné váhy denně, sportovní a pracovní psi až 4 %.</li>
+        <li><strong>Hubnutí:</strong> 1,5–2 % <em>ideální</em> (ne současné) váhy.</li>
+        <li><strong>Štěně:</strong> 4–10 % aktuální váhy podle věku. Čím mladší štěně, tím víc a častěji.</li>
+      </ul>
+      <p>Příklad: pes s váhou 20 kg a běžným pohybem sní kolem <strong>500 g</strong> syrové stravy denně.
+         Malý pes 5 kg zhruba 125–150 g, velký pes 40 kg kolem 1 kg.</p>
+      <p>Kalkulačka je startovní bod. <strong>Sleduj postavu psa</strong> (žebra nahmatáš, ale nevidíš, je vidět pas)
+         a dávku upravuj o 10 % podle toho, jestli přibírá nebo hubne.</p>
+
+      <h2>Poměr 80 / 10 / 10</h2>
+      <p>Nejrozšířenější model složení: <strong>80 %</strong> svalovina, <strong>10 %</strong> jedlé kosti
+         a <strong>10 %</strong> vnitřnosti (zhruba napůl játra a napůl ledviny či slezina).
+         Kalkulačka počítá s tímto poměrem. Pokud dáváš i zeleninu, odečti ji ze svaloviny.
+         Poměr stačí dodržet v průměru za týden, ne v každé misce.</p>
+
+      <h2>Kolik krmit štěně?</h2>
+      <p>Štěně roste, a proto potřebuje v poměru ke své váze mnohem víc jídla než dospělý pes.
+         Dávku počítej z <strong>aktuální</strong> váhy a přepočítávej ji každý týden nebo dva, jak štěně roste.
+         Velká plemena rostou déle, často do 18 měsíců. U nich je vhodné krmení štěněte probrat s veterinářem,
+         protože chyba v poměru vápníku a fosforu může poškodit kosti a klouby.</p>
+
+      <h2>Časté otázky</h2>
+      <h3>Jaké kosti může pes jíst?</h3>
+      <p>Jen <strong>syrové, měkké</strong> kosti, které pes sežvýká: kuřecí a krůtí krky, křídla, kostry, králík.
+         Velikost kosti volí podle velikosti psa, aby ji nespolkl vcelku.
+         <strong>Nikdy nedávej vařené kosti</strong>, tříští se. Velké tvrdé hovězí kosti (kolena, stehenní kosti)
+         mohou psovi zlomit zub.</p>
+
+      <h3>Můžu psovi dát syrové vepřové?</h3>
+      <p><strong>Ne.</strong> Syrové vepřové a maso z divočáka může přenášet Aujeszkyho chorobu,
+         která je pro psy smrtelná. Vepřové dávej jen tepelně upravené.</p>
+
+      <h3>Musím do BARFu dávat zeleninu?</h3>
+      <p>Nemusíš. Model <strong>PMR</strong> (Prey Model Raw) je jen maso, kosti a vnitřnosti. Klasický BARF
+         přidává malý podíl rozmixované zeleniny a ovoce. Obojí má své zastánce, důležité je, aby byl jídelníček pestrý.</p>
+
+      <h3>Jak přejít z granulí na BARF?</h3>
+      <p>Většina psů přejde snadno. Začni jedním druhem masa (třeba kuřecím) a po pár dnech přidávej další.
+         Pes s citlivým trávením může přecházet postupně během 1–2 týdnů. Kosti a vnitřnosti přidávej až po
+         tom, co si zvykne na maso.</p>
+
+      <h3>Na co si dát pozor?</h3>
+      <ul>
+        <li>Hygiena: syrové maso skladuj v mrazáku, rozmrazuj v lednici, misky myj po každém krmení.</li>
+        <li>Moc kostí = tvrdá, světlá stolice. Málo kostí = měkká stolice. Podle toho poměr dolaď.</li>
+        <li>Štěňata, březí a kojící feny a psi s nemocí ledvin, jater nebo slinivky: složení vždy konzultuj s veterinářem.</li>
+      </ul>
+
+      <p class="note">Kalkulačka je orientační pomůcka pro zdravé psy a nenahrazuje radu veterináře.
+         Doporučené dávky se mezi zdroji liší, proto uvádíme i rozmezí.</p>
+    </article>
+
+<!-- DALSI -->
+    <!-- Odkaz na aktuální stránku skript sestav.js sám vynechá. -->
+    <section class="related">
+      <h2>Další kalkulačky zdarma</h2>
+      <div class="related-list">
+        <a href="cista-mzda.html">💼 Čistá mzda</a>
+        <a href="hypoteka.html">🏠 Hypotéka</a>
+        <a href="sporeni.html">📈 Spoření</a>
+        <a href="dph.html">🧾 DPH</a>
+        <a href="barf-kocka.html">🐈 BARF pro kočky</a>
+      </div>
+    </section>
+<!-- /DALSI -->
+  </main>
+
+<!-- PATICKA -->
+  <footer class="foot">
+    <nav>
+      <a href="index.html">Všechny kalkulačky</a> ·
+      <a href="ochrana-soukromi.html">Ochrana soukromí</a>
+    </nav>
+    <p>© 2026 KalkulačkyZdarma.cz · Výpočty jsou orientační a nenahrazují odborné poradenství.</p>
+  </footer>
+<!-- /PATICKA -->
+  <script src="js/spolecne.js"></script>
+  <script src="js/barf-pes.js"></script>
+</body>
+</html>

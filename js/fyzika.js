@@ -44,9 +44,12 @@ $('kalk').innerHTML = `
 
 function trojuhelnik(hledam) {
   const t = (k, x, y) => `<text x="${x}" y="${y}"${k === hledam ? ' class="hledam"' : ''}>${V[k].znak}</text>`;
+  // Hledanou veličinu „zakroužkuje“ křída, jako když učitel ukazuje na tabuli
+  const kruh = { X: [110, 72], A: [72, 135], B: [148, 135] }[hledam];
   return `<svg class="troj" viewBox="0 0 220 170" aria-hidden="true">
-    <path d="M110 8 L212 162 L8 162 Z"/><path d="M48 104 L172 104 M110 104 L110 162" style="fill:none"/>
+    <path d="M110 8 L212 162 L8 162 Z"/><path d="M48 104 L172 104 M110 104 L110 162"/>
     ${t('X', 110, 82)}${t('A', 72, 146)}<text x="110" y="146" style="font-size:22px">·</text>${t('B', 148, 146)}
+    <circle cx="${kruh[0]}" cy="${kruh[1]}" r="23"/>
   </svg>`;
 }
 
@@ -67,7 +70,7 @@ function prekresli(zmenaHledane = false) {
     ...Object.fromEntries(KLICE.flatMap((k) => (k === hledam ? [[k, null], ['j' + k, null]] : [[k, $('h' + k).value], ['j' + k, $('j' + k).value]]))),
   });
   $('vysledekLabel').textContent = `${V[hledam].nazev[0].toUpperCase() + V[hledam].nazev.slice(1)} ${V[hledam].znak} =`;
-  $('trojuhelnik').innerHTML = trojuhelnik(hledam);
+  ukazKresbu($('trojuhelnik'), trojuhelnik(hledam));
 
   const si = {}, kroky = [];
   const z = (k) => V[k].znak;

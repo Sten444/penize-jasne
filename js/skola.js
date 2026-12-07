@@ -86,22 +86,6 @@ function radioZAdresy(jmeno) {
   if (r) r.checked = true;
 }
 
-// Konfety za skvělý výsledek 🎉
-function konfety(kolik = 24) {
-  if (MALO_POHYBU) return;
-  const znaky = ['🎉', '⭐', '✨', '🎊', '💜'];
-  for (let i = 0; i < kolik; i++) {
-    const s = document.createElement('span');
-    s.className = 'konfeta';
-    s.textContent = znaky[i % znaky.length];
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.animationDelay = Math.random() * 0.4 + 's';
-    s.style.animationDuration = 1.2 + Math.random() * 0.9 + 's';
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 2600);
-  }
-}
-
 // Vloží SVG do čtverce: body [[x,y],…] → měřítko a posun do viewBoxu šířka×výška
 function prizpusob(body, sirka = 320, vyska = 210, okraj = 34) {
   const xs = body.map((b) => b[0]), ys = body.map((b) => b[1]);

@@ -54,7 +54,7 @@ function nakresli(a, b, c) {
   return `<svg viewBox="0 0 320 260">
     <path class="tvar3 kresli" d="${d(ctverecA)}"/><path class="tvar2 kresli" d="${d(ctverecB)}"/>
     <path class="tvar kresli vypln" d="${d(ctverecC)}"/>
-    <path class="tvar kresli" d="${d(P)}" style="fill:var(--card)"/>
+    <path class="tvar kresli" d="${d(P)}" style="fill:var(--tabule)"/>
     <path d="M${rx + 12} ${ry} L${rx + 12} ${ry - 12} L${rx} ${ry - 12}" fill="none" stroke="currentColor" stroke-width="2"/>
     ${T([a / 2, -a / 2], `a² = ${cz(a * a, 2)}`)}${T([-b / 2, b / 2], `b² = ${cz(b * b, 2)}`)}
     ${T([a / 2 + (c * nx) / 2, b / 2 + (c * ny) / 2], `c² = ${cz(c * c, 2)}`)}

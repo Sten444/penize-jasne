@@ -19,10 +19,10 @@ function sipkySvg(druh, a1, b1, a2, x) {
   const dolu = 'M0,-22 L0,22 M-8,12 L0,22 L8,12';
   return `<svg viewBox="0 0 320 130" role="img">
     <text x="90" y="40" text-anchor="middle">${f(a1)}</text><text x="230" y="40" text-anchor="middle">${f(b1)}</text>
-    <text x="90" y="104" text-anchor="middle">${f(a2)}</text><text x="230" y="104" text-anchor="middle" style="fill:var(--skola-2)">x = ${f(x)}</text>
+    <text x="90" y="104" text-anchor="middle">${f(a2)}</text><text x="230" y="104" text-anchor="middle" style="fill:var(--krida-zluta)">x = ${f(x)}</text>
     <text x="160" y="40" text-anchor="middle">…</text><text x="160" y="104" text-anchor="middle">…</text>
-    <path class="pomocna kresli" style="stroke:var(--skola);stroke-dasharray:none" transform="translate(40 66)" d="${druh === 'prima' ? nahoru : dolu}"/>
-    <path class="pomocna kresli" style="stroke:var(--skola-2);stroke-dasharray:none" transform="translate(290 66)" d="${nahoru}"/>
+    <path class="kresli" style="fill:none;stroke:var(--krida);stroke-width:3;stroke-linecap:round" transform="translate(40 66)" d="${druh === 'prima' ? nahoru : dolu}"/>
+    <path class="kresli" style="fill:none;stroke:var(--krida-zluta);stroke-width:3;stroke-linecap:round" transform="translate(290 66)" d="${nahoru}"/>
   </svg>`;
 }
 
